@@ -171,6 +171,19 @@
     });
   }
 
+  /* Device frames carry their size as an inline transform: scale(). Motion would clear it, so each phone/browser gets a
+     positioned wrapper (.dev) that takes its place, its data-rise and every animation; the frame itself is never animated. */
+  RENDER.push(() => {
+    $$('.phone, .browser').forEach(el => {
+      const w = document.createElement('div');
+      w.className = 'dev a';
+      w.style.left = el.style.left; w.style.top = el.style.top;
+      el.style.left = '0px'; el.style.top = '0px';
+      for (const k of ['rise', 'at']) if (k in el.dataset) { w.dataset[k] = el.dataset[k]; delete el.dataset[k]; }
+      el.replaceWith(w); w.appendChild(el);
+    });
+  });
+
   /* ===== slide code: signature motions (ANIM) and interactions, one block per slide ===== */
 
   /* 01 cover: the coastline draws, the plot pin rings open, Sibol rises out of his soil, the orbit spins in. */
@@ -232,7 +245,7 @@
   ANIM.field = (s, tl) => {
     tl.fromTo($('.switch', s), { backgroundColor: '#6E8F79' }, { backgroundColor: '#45BF6E', duration: 0.25, clearProps: 'backgroundColor' }, 0.5);
     tl.fromTo($('.switch .knob', s), { x: -22 }, { x: 0, duration: 0.25, ease: 'power3.out', clearProps: 'transform' }, 0.5);
-    tl.fromTo($$('.phone', s), { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.12, clearProps: 'transform,opacity' }, 0.4);
+    tl.fromTo($$('.dev', s), { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.12, clearProps: 'transform,opacity' }, 0.4);
     tl.fromTo($$('.callout', s), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.2)', stagger: 0.35, clearProps: 'transform,opacity' }, 1.2);
   };
 

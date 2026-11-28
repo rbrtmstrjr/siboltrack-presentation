@@ -93,6 +93,7 @@ html, body { margin: 0; background: #001A0E; }
 .bubble::after { content: ''; position: absolute; left: 22px; top: 56px; width: 34px; height: 30px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='30'%3E%3Cpath d='M2,0 C10,14 6,24 0,30 C14,26 26,16 34,0 Z' fill='%23fff'/%3E%3C/svg%3E") no-repeat; }
 html:not(.still) .sibol.idle { animation: sway 4.2s ease-in-out infinite; }
+html:not(.still) .sibol:hover { filter: drop-shadow(0 0 14px rgba(255, 194, 75, .55)); }
 @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
 
 /* ---------- status chips: the apps' three looks, scaled with --k (2 = stage size) ---------- */

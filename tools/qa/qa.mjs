@@ -116,6 +116,59 @@ if (!only) {
   report.push({ id: 'stage-tools', diff: null, probs: tool });
 }
 
+// motion pass (full run): play every main slide with animations on. Fails on runtime errors, and checks that each slide
+// settles back to its static final state (the Figma page): animations may only play INTO the CSS state.
+if (!only || has('motion')) {
+  const mp = await ctx.newPage();
+  const merr = [];
+  mp.on('pageerror', e => merr.push('motion page error: ' + e.message));
+  mp.on('console', m => { if (m.type() === 'error') merr.push('motion console: ' + m.text()); });
+  await mp.goto(DECK);
+  await mp.waitForFunction(() => window.__deckReady === true, null, { timeout: 30000 });
+  const SETTLE = { cta: 6600 };
+  const cmpPage = await ctx.newPage();
+  for (const s of main) {
+    if (only && !only.includes(s.id)) continue;
+    await mp.bringToFront(); // a background tab gets no requestAnimationFrame, which would freeze GSAP mid-motion
+    await mp.evaluate(i => Reveal.slide(i), s.i);
+    await mp.waitForTimeout(SETTLE[s.id] || 3200);
+    await mp.evaluate(() => document.querySelectorAll('.sibol.idle').forEach(i => { i.style.animation = 'none'; })); // freeze the idle sway for the comparison
+    await mp.waitForTimeout(80);
+    const moving = join(OUT, `motion-${s.id}.png`);
+    await mp.screenshot({ path: moving });
+    const a = 'data:image/png;base64,' + readFileSync(join(OUT, `${s.id}.png`)).toString('base64');
+    const b = 'data:image/png;base64,' + readFileSync(moving).toString('base64');
+    const d = await cmpPage.evaluate(async ([a, b]) => {
+      const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+      const [A, B] = await Promise.all([load(a), load(b)]);
+      const W = 480, H = 270, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(A, 0, 0, W, H); const da = x.getImageData(0, 0, W, H).data; x.drawImage(B, 0, 0, W, H); const db = x.getImageData(0, 0, W, H).data;
+      let off = 0; for (let i = 0; i < da.length; i += 4) if (Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]) > 90) off++;
+      return Math.round((off / (W * H)) * 1000) / 10;
+    }, [a, b]);
+    const r = report.find(x => x.id === s.id);
+    if (r) { r.motion = d; if (d > 2) r.probs.push(`after its motion the slide does not settle on the static final state (diff ${d}%)`); }
+  }
+  // interactions: the scratch test and the fake-GPS card replay; clicking Sibol hops without changing slide
+  await mp.bringToFront();
+  const act = await mp.evaluate(async () => {
+    const p = [], idx = id => [...document.querySelectorAll('.reveal .slides > section')].findIndex(s => s.id === id), wait = ms => new Promise(r => setTimeout(r, ms));
+    Reveal.slide(idx('ledgers')); await wait(300); document.querySelector('#ledgers .scratch').click(); await wait(2900);
+    if (getComputedStyle(document.querySelector('#ledgers .sib-stressed')).opacity !== '1') p.push('scratch test replay did not end on Sibol Nanghihina');
+    Reveal.slide(idx('geoseal')); await wait(300); document.querySelector('#geoseal .fake-gps').click(); await wait(900);
+    Reveal.slide(idx('cover')); await wait(2600); document.querySelector('#cover .sibol').click(); await wait(800);
+    if (Reveal.getCurrentSlide().id !== 'cover') p.push('clicking Sibol changed the slide');
+    return p;
+  });
+  report.push({ id: 'interactions', diff: null, probs: act });
+  errors.push(...merr);
+  // speaker notes fit each main slide's time budget (140 words a minute, +15%)
+  const notes = await mp.evaluate(() => [...document.querySelectorAll('.reveal .slides > section:not([data-appendix])')].map(s => ({ id: s.id, t: Number(s.dataset.time), w: (s.querySelector('aside.notes')?.textContent || '').trim().split(/\s+/).filter(Boolean).length })));
+  const over = notes.filter(n => !n.w || n.w > Math.ceil(n.t * 140 / 60 * 1.15) + (n.id === 'demo' ? 30 : 0)).map(n => `${n.id}: ${n.w} words for ${n.t} s`);
+  report.push({ id: 'speaker-notes', diff: null, probs: over });
+  await cmpPage.close(); await mp.close();
+}
+
 if (has('viewports')) for (const [w, h] of [[1280, 800], [1024, 768]]) {
   await page.setViewportSize({ width: w, height: h });
   await page.waitForTimeout(300);
@@ -137,7 +190,7 @@ let fail = errors.length > 0;
 for (const r of report) {
   const tag = r.probs.length ? 'FAIL' : 'ok  ';
   if (r.probs.length) fail = true;
-  console.log(`${tag} ${r.id.padEnd(18)} ${r.diff === null ? '' : `diff ${String(r.diff).padStart(5)}%`}${r.probs.length ? '\n     ' + r.probs.slice(0, 8).join('\n     ') : ''}`);
+  console.log(`${tag} ${r.id.padEnd(18)} ${r.diff === null ? '' : `diff ${String(r.diff).padStart(5)}%`}${r.motion === undefined ? '' : `  settle ${String(r.motion).padStart(4)}%`}${r.probs.length ? '\n     ' + r.probs.slice(0, 8).join('\n     ') : ''}`);
 }
 if (errors.length) console.log('ERRORS\n  ' + [...new Set(errors)].join('\n  '));
 console.log(fail ? 'QA: FAIL' : 'QA: PASS');
