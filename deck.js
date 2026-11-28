@@ -93,7 +93,8 @@
       svg.classList.add('island');
       const fill = document.createElementNS(SVGNS, 'path'); fill.setAttribute('d', I.path); fill.setAttribute('fill', '#fff'); fill.setAttribute('fill-opacity', o.fill ?? 0.06);
       const line = document.createElementNS(SVGNS, 'path'); line.setAttribute('d', I.path); line.setAttribute('fill', 'none'); line.setAttribute('stroke', o.stroke || '#7DD89B');
-      line.setAttribute('stroke-width', (o.sw ?? 2.2) / k); line.setAttribute('stroke-opacity', o.op ?? 0.85); line.setAttribute('vector-effect', 'non-scaling-stroke'); line.classList.add('coast');
+      // non-scaling: the width is in screen px, as the Figma kit draws it (2.2/k in island units, then rescaled by k)
+      line.setAttribute('stroke-width', o.sw ?? 2.2); line.setAttribute('stroke-opacity', o.op ?? 0.85); line.setAttribute('vector-effect', 'non-scaling-stroke'); line.classList.add('coast');
       svg.append(fill, line);
       Object.assign(el.style, { left: o.x + 'px', top: o.y + 'px', width: o.w + 'px', height: I.H * k + 'px' });
       el.classList.add('a');
@@ -118,6 +119,7 @@
   }
 
   /* ---------- registries filled by the slide code below ---------- */
+  const RENDER = [];    // functions that build data-driven markup once, before icons and bindings
   const ANIM = {};      // slide id -> (slide, timeline) => signature motion
   const timers = [];
   const later = (ms, fn) => { timers.push(setTimeout(fn, ms)); };
@@ -183,6 +185,88 @@
     tl.fromTo($('.orbit', s), { rotation: -120, opacity: 0 }, { rotation: 0, opacity: 1, duration: 0.9, ease: 'power3.out', svgOrigin: '140 140', clearProps: 'transform,opacity' }, 0.15);
   };
 
+  /* 02 hook: 100 seedlings built from DECK.coa (52 alive, 33 lost after certification, 15 the 85% rule allows).
+     Motion: all 85 certified seedlings light green, then 33 turn into dashed red rings while 85.0 counts down to 52.2. */
+  RENDER.push(() => {
+    const g = $('#dotgrid'); if (!g) return;
+    const c = DECK.coa;
+    for (let i = 0; i < 100; i++) {
+      const d = document.createElement('i');
+      d.className = 'seed ' + (i < c.alive ? 'alive' : i < c.alive + c.lost ? 'lost' : 'allowed');
+      d.style.left = (i % 10) * 56 + 'px'; d.style.top = Math.floor(i / 10) * 56 + 'px';
+      g.appendChild(d);
+    }
+  });
+  ANIM.hook = (s, tl) => {
+    const certified = $$('.seed.alive, .seed.lost', s), lost = $$('.seed.lost', s);
+    tl.fromTo(certified, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(2)', stagger: { each: 0.008 }, clearProps: 'transform,opacity' }, 0.15);
+    tl.call(() => lost.forEach(d => d.classList.add('was-alive')), null, 0.14);
+    lost.forEach((d, i) => tl.call(() => d.classList.remove('was-alive'), null, 1.25 + i * 0.025));
+    tl.fromTo($$('.seed.allowed', s), { opacity: 0 }, { opacity: 1, duration: 0.4, clearProps: 'opacity' }, 1.1);
+    const sib = $('.sib', s);
+    tl.fromTo($('.sibol', sib), { y: 90 }, { y: 0, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'transform' }, 2.0);
+    tl.fromTo($('.bubble', sib), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 2.4);
+  };
+
+  /* 03 why: the planting grid drawn to scale (24 px = 1 m): 6 x 4 seedlings, 4 m apart (96 px), from (110, 130) in the panel */
+  RENDER.push(() => {
+    const box = $('#why .sprouts'); if (!box) return;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) box.insertAdjacentHTML('beforeend', `<i class="sprout" data-icon="sprout" data-sw="2.2" style="left:${110 + c * 96 - 17}px;top:${130 + r * 96 - 17}px"></i>`);
+  });
+  /* 03 why: the planting grid draws row by row, the GPS error circle grows over four seedlings, the four causes rise. */
+  ANIM.why = (s, tl) => {
+    tl.fromTo($$('.sprout', s), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'back.out(2)', stagger: 0.025, clearProps: 'transform,opacity' }, 0.3);
+    tl.fromTo($('.gps-circle', s), { scale: 0.05, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.95);
+    tl.fromTo($$('.why-tile', s), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', stagger: 0.09, clearProps: 'transform,opacity' }, 1.5);
+  };
+
+  /* 04 meet: the route draws from the Boac office to the plot pin (a mask over the dotted line), then the three parts light in turn. */
+  ANIM.meet = (s, tl) => {
+    const m = $('.route-mask', s);
+    if (m) { const L = m.getTotalLength(); tl.fromTo(m, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.4); }
+    tl.fromTo($('.plot-pin', s), { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'bounce.out', clearProps: 'transform,opacity' }, 1.5);
+    tl.fromTo($$('.part', s), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', stagger: 0.18, clearProps: 'transform,opacity' }, 1.2);
+  };
+
+  /* 05 field: airplane mode flips on, the phones slide up, the callouts pop in reading order. */
+  ANIM.field = (s, tl) => {
+    tl.fromTo($('.switch', s), { backgroundColor: '#6E8F79' }, { backgroundColor: '#45BF6E', duration: 0.25, clearProps: 'backgroundColor' }, 0.5);
+    tl.fromTo($('.switch .knob', s), { x: -22 }, { x: 0, duration: 0.25, ease: 'power3.out', clearProps: 'transform' }, 0.5);
+    tl.fromTo($$('.phone', s), { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.12, clearProps: 'transform,opacity' }, 0.4);
+    tl.fromTo($$('.callout', s), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.2)', stagger: 0.35, clearProps: 'transform,opacity' }, 1.2);
+  };
+
+  /* 06 geoseal: the fingerprint types out, the four server checks tick, then the fake-GPS capture is flagged (click it to replay). */
+  function flagFake(s) {
+    const f = $('.fake-gps', s); if (!f || still) return;
+    gsap.timeline().fromTo(f, { x: 0 }, { x: -10, duration: 0.06, yoyo: true, repeat: 5, ease: 'power1.inOut', clearProps: 'transform' })
+      .fromTo(f, { boxShadow: '0 0 0 0 rgba(229,72,77,.0)' }, { boxShadow: '0 0 0 12px rgba(229,72,77,.35)', duration: 0.25, yoyo: true, repeat: 1, clearProps: 'boxShadow' }, 0);
+  }
+  ANIM.geoseal = (s, tl) => {
+    const h = $('.hash-val', s), full = h.textContent, o = { n: 0 };
+    tl.fromTo(o, { n: 0 }, { n: full.length, duration: 0.7, ease: 'none', onUpdate: () => { h.textContent = full.slice(0, Math.round(o.n)); }, onComplete: () => { h.textContent = full; } }, 0.4);
+    tl.fromTo($$('.check-row', s), { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: 'power3.out', stagger: 0.12, clearProps: 'transform,opacity' }, 0.7);
+    tl.fromTo($('.fake-gps', s), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform,opacity' }, 1.3);
+    tl.call(() => flagFake(s), null, 1.7);
+  };
+  RENDER.push(() => { const f = $('#geoseal .fake-gps'); if (f) f.addEventListener('click', () => flagFake($('#geoseal'))); });
+
+  /* 07 ledgers: the decision moment. AI record first; the scratch test shows green under the bark; Sibol wakes from dormant
+     to Nanghihina (the true status) in the official record. Click the scratch test to replay. */
+  function ledgers(s, tl) {
+    tl.fromTo($('.rec-ai', s), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
+    tl.fromTo($$('.rec-arrow', s)[0], { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, clearProps: 'transform,opacity' }, 0.55);
+    tl.fromTo($('.rec-off', s), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.7);
+    tl.fromTo($('.cambium', s), { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: 'power3.out', transformOrigin: '50% 100%', clearProps: 'transform' }, 1.15);
+    tl.fromTo($$('.rec-arrow', s)[1], { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, clearProps: 'transform,opacity' }, 1.55);
+    tl.fromTo($('.rec-official', s), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform,opacity' }, 1.65);
+    tl.fromTo($('.sib-dormant', s), { opacity: 1 }, { opacity: 0, duration: 0.35, clearProps: 'opacity' }, 2.05);
+    tl.fromTo($('.sib-stressed', s), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)', clearProps: 'transform,opacity' }, 2.05);
+    tl.fromTo($('#ledgers .bubble', s), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 2.35);
+  }
+  ANIM.ledgers = ledgers;
+  RENDER.push(() => { const b = $('#ledgers .scratch'); if (b) b.addEventListener('click', () => { if (still) return; const s = $('#ledgers'); ledgers(s, gsap.timeline()); }); });
+
   /* ===== end of slide code ===== */
 
   /* ---------- Q menu (Q&A pages), help, timer, demo jump ---------- */
@@ -232,6 +316,7 @@
   buildBackgrounds();
   buildIslands();
   buildChrome();
+  RENDER.forEach(fn => fn());
   inlineIcons(document);
   bind(document);
   wireSibol();
