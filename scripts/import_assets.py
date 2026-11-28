@@ -60,7 +60,9 @@ def main():
     figma = PROJECT / 'design/pitch/export'
     out += [copy(logo / 'logo-mark-reversed.svg', ASSETS / 'brand/logo-mark-reversed.svg'),
             copy(logo / 'logo-mark-primary.svg', ASSETS / 'brand/logo-mark-primary.svg'),
-            copy(figma / 'brand/contour-on-brand.svg', ASSETS / 'brand/contour.svg')]
+            copy(figma / 'brand/contour-on-brand.svg', ASSETS / 'brand/contour.svg'),
+            # DENR logo, shown as the challenge owner (public domain; source in brand/partners/README.md)
+            copy(PROJECT / 'brand/partners/denr-logo.svg', ASSETS / 'brand/denr-logo.svg')]
     # the Q&A pages draw the same tile on paper in green/200 (#B1EAC2), as the Figma kit does (SP.qslide)
     paper = ASSETS / 'brand/contour-paper.svg'
     paper.write_text((figma / 'brand/contour-on-brand.svg').read_text(encoding='utf-8').replace('#22A04F', '#B1EAC2'), encoding='utf-8')
@@ -84,7 +86,7 @@ def main():
         (ASSETS / 'mascot' / name).unlink()
 
     # AI concept images (labelled on every slide that uses them)
-    for name in ['03-seedling-closeup.jpg', '04b-after-year3.jpg']:
+    for name in ['03-seedling-closeup.jpg', '04b-after-year3.jpg', '09-girl-seedling.jpg']:
         out.append(copy(PROJECT / 'brand/imagery-ai-concepts' / name, ASSETS / 'img' / name))
 
     # Lucide icons as inline SVG strings

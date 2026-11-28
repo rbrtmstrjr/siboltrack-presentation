@@ -108,11 +108,11 @@
     });
   }
 
-  /* ---------- page furniture on main slides: progress line + "NN / 13" ---------- */
+  /* ---------- page furniture on main slides: progress line + "NN / 13". data-chrome="0" (the end card) has none and
+     is not counted ---------- */
   function buildChrome() {
-    const main = mainSlides(), total = main.length;
+    const main = mainSlides().filter(s => s.dataset.chrome !== '0'), total = main.length;
     main.forEach((s, i) => {
-      if (s.dataset.chrome === '0') return;
       const n = i + 1;
       s.insertAdjacentHTML('beforeend', `<div class="chrome-track"></div><div class="chrome-bar" style="width:${Math.round(1920 * n / total)}px"></div><div class="chrome-num">${pad(n)} / ${total}</div>`);
     });
@@ -321,11 +321,19 @@
     tl.fromTo($('.bubble', s), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 1.95);
   };
 
-  /* 13 call to action: the forest slowly settles (6 s), then the three asks rise one by one. */
+  /* 13 call to action: the photo of the girl with her seedling slowly settles (6 s); Sibol rises, waving, and says his line. */
   ANIM.cta = (s, tl) => {
     tl.fromTo($('.cta-photo img', s), { scale: 1.06 }, { scale: 1, duration: 6, ease: 'power1.out', clearProps: 'transform' }, 0);
-    tl.fromTo($$('.ask', s), { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out', stagger: 0.25, clearProps: 'transform,opacity' }, 0.7);
-    tl.fromTo($('.bubble', s), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 1.4);
+    const sib = $('.sib', s);
+    tl.fromTo($('.sibol', sib), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, 0.8);
+    tl.fromTo($('.bubble', sib), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 1.25);
+  };
+
+  /* 14 end card: the two marks pop in, the challenge card rises, then Sibol peeks up from the corner to say thank you. */
+  ANIM.end = (s, tl) => {
+    const sib = $('.sib', s);
+    tl.fromTo($('.sibol', sib), { y: 180 }, { y: 0, duration: 0.6, ease: 'back.out(1.4)', clearProps: 'transform' }, 1.2);
+    tl.fromTo($('.bubble', sib), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 1.7);
   };
 
   /* Q&A pages: the shared frame (SP.qslide in the Figma kit): "Q&A · topic" kicker, title, paper contour, footer with Q number */
@@ -403,7 +411,7 @@
     keyboardCondition: e => {
       if (isOpen(qmenu) || isOpen(help)) return [27, 72, 81].includes(e.keyCode);
       const cur = Reveal.getCurrentSlide();
-      return !(cur && cur.id === 'cta' && NEXT_KEYS.has(e.keyCode)); // the clicker never walks into the Q&A pages
+      return !(cur && cur.id === 'end' && NEXT_KEYS.has(e.keyCode)); // the clicker stops on the end card, never walks into the Q&A pages
     },
     keyboard: { 27: goBack, 72: toggleHelp, 81: toggleQ, 82: resetTimer, 84: toggleTimer, 68: demoJump, 35: () => {} },
   }).then(ready).then(() => {

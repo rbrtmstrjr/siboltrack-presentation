@@ -1,7 +1,7 @@
 # SibolTrack pitch deck
 
 This is the live pitch for the DICT AI Innovation Challenge 2026 (MIMAROPA, AIC-R4B-014 ReGrow Marinduque) by Team Agent 007.
-- **Contents:** 13 main slides, a 3-minute live demo after slide 10, and 14 Q&A slides behind the Q menu.
+- **Contents:** 13 main slides and an unnumbered end card (SibolTrack × DENR, the challenge), a 3-minute live demo after slide 10, and 14 Q&A slides behind the Q menu.
 - **Design:** 1:1 with the approved Figma pages (file "SibolTrack Branding", page `13 Pitch · Pages`).
 - **Pattern:** the same build as the FishPin deck. Reveal.js 5.1.0 and GSAP 3.12.5 are vendored, and the fonts are self-hosted.
 - **Network:** none needed. It works from a USB stick over `file://`.
@@ -17,7 +17,7 @@ Reduced-motion settings also show the final states.
 
 | Key | What it does |
 |---|---|
-| → / Space / PgDn | Next. Stops at slide 13, so the clicker never walks into the Q&A slides |
+| → / Space / PgDn | Next. Stops on the end card after slide 13, so the clicker never walks into the Q&A slides |
 | ← / PgUp | Previous |
 | `D` | Jump to the demo slide (10) and back to where you were |
 | `Q` | Q&A menu (14 pages). `Esc` returns to the main slide you left |
@@ -45,7 +45,7 @@ Speaker notes are written to fit each slide's time (140 words a minute); QA chec
 | `deck.css` | Brand tokens, shared components, per-slide layout. It always holds each slide's FINAL state |
 | `deck.js` | Engine: backgrounds, island, page furniture, Sibol, signature motions (`ANIM`), Q menu, timer, keys |
 | `deck-data.js` | Every number with its source, plus `DECK.verify()`. Never type a figure into the HTML |
-| `assets/` | Vendor libraries, fonts (OFL), Lucide icons (ISC), Sibol SVGs (Butil, the bean: `brand/mascot-sibol/butil/`), logo, contour tile, real app screens exported from Figma |
+| `assets/` | Vendor libraries, fonts (OFL), Lucide icons (ISC), Sibol SVGs (Butil, the bean: `brand/mascot-sibol/butil/`), logo, the DENR logo (public domain, `brand/partners/`), contour tile, real app screens exported from Figma |
 | `scripts/import_assets.py` | Rebuilds `assets/` from its sources, read-only on them |
 | `scripts/check_claims.py` | Claims guard. It fails on: an em dash, "tamper-proof", an absolute offline claim, AI said to decide, or an accuracy figure |
 | `tools/qa/qa.mjs` | Browser QA. Edge, `file://`, network blocked |
