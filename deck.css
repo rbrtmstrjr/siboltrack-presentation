@@ -229,4 +229,57 @@ html:not(.still) .sibol.idle { animation: sway 4.2s ease-in-out infinite; }
 .rec-off .bark { position: relative; width: 92px; height: 136px; border-radius: 16px; background: #8A6A4A; flex: none; }
 .rec-off .cambium { position: absolute; left: 26px; top: 29px; width: 40px; height: 78px; border-radius: 12px; background: #45BF6E; }
 .rec-official { border: 3px solid #45BF6E; }
+/* 08 dashboard */
+#dashboard .step { width: 296px; height: 262px; padding: 24px; gap: 12px; border-radius: 24px; }
+#dashboard .step-top { justify-content: space-between; }
+#dashboard .step-top .t-note { font-size: 20px; line-height: 26px; }
+#dashboard .step-title { font-size: 28px; line-height: 36px; }
+#dashboard .step-line { font-size: 23px; line-height: 31px; color: var(--mist-2); }
+#dashboard .chev { width: 30px; height: 30px; color: var(--amber); }
+
+/* 09 scale */
+#scale .est-pill { gap: 10px; padding: 8px 16px; border-radius: 99px; border: 2px dashed var(--amber); font-family: var(--nums); font-weight: 500; font-size: 20px; line-height: 26px; color: var(--amber-soft); }
+#scale .tier { position: absolute; left: 960px; top: var(--y); width: 840px; height: 140px; }
+#scale .tier > * { position: absolute; left: 0; }
+#scale .tier .t-card { top: 0; }
+#scale .tier-who { top: 44px; width: 720px; font-size: 24px; line-height: 32px; color: var(--mist-2); }
+#scale .tier .track { top: 96px; width: 720px; height: 30px; border-radius: 15px; background: rgba(255, 255, 255, .07); }
+#scale .tier .bar { top: 96px; height: 30px; border-radius: 15px; }
+#scale .tier .tier-t { top: 93px; }
+
+/* 10 demo */
+#demo .demo-node { position: absolute; top: 640px; width: 220px; margin-left: -110px; display: flex; flex-direction: column; align-items: center; }
+#demo .demo-node .n { font-family: var(--nums); font-weight: 500; font-size: 20px; line-height: 26px; color: var(--amber); }
+#demo .demo-node .ring { position: relative; width: 88px; height: 88px; margin-top: 10px; border-radius: 44px; display: grid; place-items: center; }
+#demo .demo-node .ring [data-icon] { width: 38px; height: 38px; color: #A6EDBE; }
+#demo .demo-node:last-child .ring [data-icon] { color: var(--amber); }
+#demo .demo-node .t-card { margin-top: 16px; font-size: 26px; line-height: 32px; white-space: nowrap; }
+#demo .demo-node .sub { margin-top: 4px; font-family: var(--nums); font-weight: 500; font-size: 20px; line-height: 26px; color: var(--mist-2); white-space: nowrap; }
+
+/* 11 impact */
+#impact .group { width: 380px; height: 360px; padding: 32px; gap: 16px; border-radius: 28px; }
+#impact .group-line { font-size: 26px; line-height: 36px; color: var(--mist-2); }
+
+/* 12 vision */
+#close .tl-node { position: absolute; top: 458px; width: 300px; height: 220px; }
+#close .tl-node > * { position: absolute; left: 0; }
+#close .tl-date { top: 0; font-size: 24px; line-height: 30px; }
+#close .tl-dot { top: 48px; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; background: #7DD89B; border: 5px solid var(--forest); }
+#close .tl-dot.target { background: var(--forest); border: 4px dashed #7DD89B; }
+#close .tl-node .vchip, #close .tl-planted { top: 102px; }
+#close .tl-planted { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 99px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3);
+  font-weight: 600; font-size: 26px; line-height: 32px; color: #fff; white-space: nowrap; }
+#close .tl-sub { top: 170px; font-size: 20px; line-height: 26px; white-space: nowrap; }
+#close .bridge-rule { width: 6px; height: 96px; border-radius: 3px; background: var(--amber); flex: none; }
+
+/* 13 call to action */
+#cta .cta-photo { overflow: hidden; }
+#cta .cta-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 60% 50%; }
+#cta .cta-fade { background: linear-gradient(90deg, rgba(0, 49, 26, 1) 0%, rgba(0, 49, 26, .62) 32%, rgba(0, 49, 26, .12) 62%, rgba(0, 49, 26, .18) 100%); }
+#cta .cta-floor { background: linear-gradient(180deg, rgba(0, 49, 26, 0), rgba(0, 49, 26, .85)); }
+#cta .ask { width: 720px; gap: 20px; padding: 16px 24px; border-radius: 20px; }
+#cta .ask p { font-size: 28px; line-height: 36px; color: #fff; }
+#cta .ask-n { width: 48px; height: 48px; border-radius: 50%; background: var(--amber); display: grid; place-items: center; flex: none;
+  font-family: var(--nums); font-weight: 500; font-size: 22px; line-height: 28px; color: var(--forest); }
+
 .rule-bar { box-sizing: border-box; gap: 18px; padding: 20px 28px; border-radius: 20px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }

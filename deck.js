@@ -267,6 +267,54 @@
   ANIM.ledgers = ledgers;
   RENDER.push(() => { const b = $('#ledgers .scratch'); if (b) b.addEventListener('click', () => { if (still) return; const s = $('#ledgers'); ledgers(s, gsap.timeline()); }); });
 
+  /* 08 dashboard: the five steps light 1 -> 5 while the office survival counts up (confirmed records only). */
+  ANIM.dashboard = (s, tl) => {
+    tl.fromTo($$('.step', s), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', stagger: 0.22, clearProps: 'transform,opacity' }, 0.55);
+    tl.fromTo($$('.chev', s), { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, stagger: 0.22, clearProps: 'transform,opacity' }, 0.75);
+  };
+
+  /* 09 scale: the tier bars grow to length on one time scale while the average counts up. */
+  ANIM.scale = (s, tl) => {
+    tl.fromTo($$('.tier-t', s), { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.1, clearProps: 'opacity' }, 1.2);
+  };
+
+  /* 10 demo: six demo steps on a route; the route draws node by node. */
+  RENDER.push(() => {
+    const box = $('#demo .demo-steps'); if (!box) return;
+    const steps = [['plane', 'Airplane mode', 'navigate offline'], ['camera', 'Capture', 'guided photos'], ['shield-check', 'Geo-Seal', 'hash + signature'],
+      ['refresh-cw', 'Sync', 'signal returns'], ['badge-check', 'Validate', 'a person decides'], ['mountain', '3D map', 'status updates']];
+    steps.forEach(([icon, title, sub], i) => box.insertAdjacentHTML('beforeend',
+      `<div class="demo-node" style="left:${640 + i * 220}px"><span class="n">${pad(i + 1)}</span><span class="ring glass" style="position:relative"><i data-icon="${icon}" data-sw="2.2"></i></span><p class="t-card c-white">${title}</p><p class="sub">${sub}</p></div>`));
+  });
+  ANIM.demo = (s, tl) => {
+    tl.fromTo($('.demo-route', s), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'power1.inOut', clearProps: 'clipPath' }, 0.5);
+    tl.fromTo($$('.demo-node', s), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out', stagger: 0.27, clearProps: 'transform,opacity' }, 0.45);
+  };
+
+  /* 11 impact: the NGP spend counts up, then the four groups rise. */
+  ANIM.impact = (s, tl) => {
+    const h = $('.t-hero', s), end = DECK.ngp.spendB, o = { v: 0 };
+    tl.fromTo(o, { v: 0 }, { v: end, duration: 1.1, ease: 'power2.out', onUpdate: () => { h.textContent = FORMAT.pesoB(o.v); }, onComplete: () => { h.textContent = FORMAT.pesoB(end); } }, 0.3);
+    tl.fromTo($$('.group', s), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', stagger: 0.15, clearProps: 'transform,opacity' }, 0.8);
+  };
+
+  /* 12 vision: the life cycle draws; the last leg stays dashed (the year-3 target); Sibol grows into an established tree. */
+  ANIM.close = (s, tl) => {
+    tl.fromTo($('.tl-line', s), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power1.inOut', clearProps: 'clipPath' }, 0.4);
+    tl.fromTo($$('.tl-node', s), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out', stagger: 0.32, clearProps: 'transform,opacity' }, 0.4);
+    const was = $('.sib-was', s), now = $('.sibol', s);
+    tl.fromTo(was, { opacity: 1 }, { opacity: 0, duration: 0.4, clearProps: 'opacity' }, 1.55);
+    tl.fromTo(now, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)', clearProps: 'transform,opacity' }, 1.55);
+    tl.fromTo($('.bubble', s), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 1.95);
+  };
+
+  /* 13 call to action: the forest slowly settles (6 s), then the three asks rise one by one. */
+  ANIM.cta = (s, tl) => {
+    tl.fromTo($('.cta-photo img', s), { scale: 1.06 }, { scale: 1, duration: 6, ease: 'power1.out', clearProps: 'transform' }, 0);
+    tl.fromTo($$('.ask', s), { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out', stagger: 0.25, clearProps: 'transform,opacity' }, 0.7);
+    tl.fromTo($('.bubble', s), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 1.4);
+  };
+
   /* ===== end of slide code ===== */
 
   /* ---------- Q menu (Q&A pages), help, timer, demo jump ---------- */

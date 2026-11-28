@@ -227,6 +227,122 @@
   <aside class="notes">Here is R14-T07 in November, the dry season. The AI looked at the photos and saw no green leaves, so it suggested Mukhang patay, possibly dead, and asked for a scratch test. The officer scratched the bark: green underneath, alive. Gmelina simply drops its leaves in the dry season. The supervisor confirmed Nanghihina. The AI never declares a tree dead; survival counts only what people confirm.</aside>
 </section>
 
+<!-- 08 dashboard · design/pitch/slides/08-dashboard.js -->
+<section id="dashboard" class="slide-main" data-bg="1400,360,1400" data-contour="2.0,-420,420,0.2" data-time="25">
+  <p class="a t-kicker nw" style="left:140px;top:150px" data-rise>The dashboard</p>
+  <h2 class="a t-headline c-white" style="left:140px;top:196px;width:780px" data-rise>From field records to decisions.</h2>
+  <p class="a t-hero c-amber nw" style="left:128px;top:414px;font-size:150px;line-height:156px" data-k="office.survival" data-f="pct1" data-count data-count-at="0.4" data-count-dur="1.3">80.3%</p>
+  <p class="a t-body c-white nw" style="left:140px;top:576px;font-size:28px;line-height:36px" data-rise>confirmed survival, office-wide · <span data-k="office.pm" data-f="pm1">±1.2</span> at 90%</p>
+  <p class="a t-note c-mist3 nw" style="left:140px;top:622px" data-rise>n = <span data-k="office.n" data-f="int">3,132</span> validated trees · AI suggestions never change it · demo data</p>
+  <div class="browser" style="left:1010px;top:116px;transform:scale(.54795)" data-rise><span class="dots"><i style="background:#FF6B6B"></i><i style="background:#FFC24B"></i><i style="background:#45BF6E"></i></span><span class="url"><i data-icon="lock-keyhole"></i>siboltrack · DENR-PENRO Marinduque</span><img src="assets/img/screens/d-d2.png" alt="Dashboard overview: confirmed survival 80.3%, survival by plot, alerts"></div>
+  <div class="glass flex-v step" style="left:140px;top:700px"><div class="flex-h step-top"><span class="icon-tile t56"><i data-icon="refresh-cw" class="i28" style="color:#A6EDBE"></i></span><span class="t-note c-mist3">01</span></div><p class="t-card c-white step-title">Collect</p><p class="step-line">Records and sealed photos sync in from the field.</p></div>
+  <i class="a chev" data-icon="chevron-right" data-sw="2.6" style="left:441px;top:816px"></i>
+  <div class="glass flex-v step" style="left:476px;top:700px"><div class="flex-h step-top"><span class="icon-tile t56"><i data-icon="shield-check" class="i28" style="color:#8FE3DC"></i></span><span class="t-note c-mist3">02</span></div><p class="t-card c-white step-title">Check</p><p class="step-line">Geo-Seal and anti-cheat flags on every capture.</p></div>
+  <i class="a chev" data-icon="chevron-right" data-sw="2.6" style="left:777px;top:816px"></i>
+  <div class="glass flex-v step" style="left:812px;top:700px"><div class="flex-h step-top"><span class="icon-tile t56"><i data-icon="sparkles" class="i28" style="color:#D2C8FF"></i></span><span class="t-note c-mist3">03</span></div><p class="t-card c-white step-title">Suggest</p><p class="step-line">The AI reads the photos: a preliminary status.</p></div>
+  <i class="a chev" data-icon="chevron-right" data-sw="2.6" style="left:1113px;top:816px"></i>
+  <div class="glass flex-v step" style="left:1148px;top:700px"><div class="flex-h step-top"><span class="icon-tile t56"><i data-icon="badge-check" class="i28" style="color:#A6EDBE"></i></span><span class="t-note c-mist3">04</span></div><p class="t-card c-white step-title">Confirm</p><p class="step-line">A supervisor accepts, edits or rejects.</p></div>
+  <i class="a chev" data-icon="chevron-right" data-sw="2.6" style="left:1449px;top:816px"></i>
+  <div class="glass flex-v step" style="left:1484px;top:700px"><div class="flex-h step-top"><span class="icon-tile t56"><i data-icon="chart-column" class="i28" style="color:#FFD38A"></i></span><span class="t-note c-mist3">05</span></div><p class="t-card c-white step-title">Analyze and act</p><p class="step-line">Survival ±90%, trends, alerts, re-checks, reports.</p></div>
+  <aside class="notes">So what happens to the officer's data? Every synced record goes through five steps on the dashboard. Collect. Check the seal and the anti-cheat flags. The AI suggests a status. A supervisor confirms it. Then the dashboard analyses survival with its confidence interval, by plot, species, partner and year, and raises alerts, re-checks and reports. Office-wide, 80.3 percent, counted from confirmed records only.</aside>
+</section>
+
+<!-- 09 scale · design/pitch/slides/09-scale.js -->
+<section id="scale" class="slide-main" data-bg="1380,520,1500" data-contour="2.0,820,-360,0.2" data-time="20">
+  <p class="a t-kicker nw" style="left:140px;top:150px" data-rise>Tiered capture</p>
+  <h2 class="a t-headline c-white" style="left:140px;top:196px;width:700px" data-rise>Fast enough for thousands of trees.</h2>
+  <p class="a t-body c-mist2" style="left:140px;top:506px;width:660px" data-rise>Not every tree needs a video. The app picks which trees get a closer look, so no one can choose.</p>
+  <div class="a flex-h hero-row" style="left:128px;top:640px;gap:42px">
+    <p class="t-hero c-amber nw" style="font-size:180px;line-height:184px"><span data-k="tiers.avgSecs" data-f="approx" data-count data-count-at="0.9" data-count-dur="1.1">~17</span><span style="font-size:96px">s</span></p>
+    <p class="t-body c-white nw" style="margin-top:50px;font-size:28px;line-height:38px" data-rise data-at="1.2">average per tree<br>≈ <span data-k="tiers.perDay" data-f="int">720</span> trees per officer per day</p>
+  </div>
+  <p class="a flex-h est-pill nw" style="left:140px;top:860px" data-rise data-at="1.6"><i data-icon="timer" style="width:22px;height:22px;color:#FFC24B"></i>Estimate · stopwatch pilot pending</p>
+  <div class="tier" style="--y:170px"><p class="t-card c-white">Tap</p><p class="tier-who">every tree: one-tap status</p><i class="track"></i><i class="bar" style="width:96px;background:#B1EAC2" data-grow data-at="0.5"></i><p class="t-monol c-white nw tier-t" style="left:114px">~12 s</p></div>
+  <div class="tier" style="--y:370px"><p class="t-card c-white">Snap</p><p class="tier-who">20% of trees, picked by hash: one sealed photo</p><i class="track"></i><i class="bar" style="width:144px;background:#45BF6E" data-grow data-at="0.6"></i><p class="t-monol c-white nw tier-t" style="left:162px">~18 s</p></div>
+  <div class="tier" style="--y:570px"><p class="t-card c-white">Full 360°</p><p class="tier-who">~3% audit + every possibly-dead and monitoring tree</p><i class="track"></i><i class="bar" style="width:720px;background:rgba(34,160,79,.35)" data-grow data-at="0.7"></i><i class="bar" style="width:480px;background:#22A04F" data-grow data-at="0.7"></i><p class="t-monol c-white nw tier-t" style="left:738px">60–90 s</p></div>
+  <p class="a t-note c-mist3 nw" style="left:960px;top:790px">all three bars on one time scale</p>
+  <aside class="notes">Is it fast enough for thousands of trees? Yes, because not every tree needs a video. Most get a one-tap status, about 12 seconds. One in five gets a sealed photo, picked by the app so no one can choose. Only audits and risky trees get the full 360. That averages about 17 seconds a tree. These are estimates until our stopwatch pilot.</aside>
+</section>
+
+<!-- 10 demo · design/pitch/slides/10-demo.js -->
+<section id="demo" class="slide-main" data-bg="1400,330,1300" data-contour="2.0,-400,380,0.2" data-time="5">
+  <p class="a t-kicker nw" style="left:140px;top:150px" data-rise>Live demo · about 3 minutes</p>
+  <h2 class="a t-statement c-white nw" style="left:132px;top:190px" data-rise>Tara sa field.</h2>
+  <p class="a t-body c-mist2" style="left:140px;top:346px;width:760px" data-rise>One seedling, from a phone with no signal to the 3D map.</p>
+  <div class="browser" style="left:1080px;top:110px;transform:scale(.49315)" data-rise><span class="dots"><i style="background:#FF6B6B"></i><i style="background:#FFC24B"></i><i style="background:#45BF6E"></i></span><span class="url"><i data-icon="lock-keyhole"></i>siboltrack · DENR-PENRO Marinduque</span><img src="assets/img/screens/d-m2.png" alt="The 3D map of plot MQ-BUE-009 with R14-T07's Tree card"></div>
+  <svg class="a demo-route" style="left:640px;top:717px" width="1100" height="6" viewBox="0 0 1100 6"><path d="M0,3 H1100" stroke="#FFC24B" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+  <div class="demo-steps"></div>
+  <div class="sib">
+    <img class="sibol" src="assets/mascot/sibol_navigate.svg" alt="Sibol leading the way" style="left:40px;top:800px;width:220px;height:220px">
+    <div class="bubble" style="left:170px;top:668px">Sundan n'yo ako!</div>
+  </div>
+  <aside class="notes">Tara sa field. Let's follow one seedling, from a phone with no signal to the 3D map. (Switch to the live demo: airplane mode, capture, Geo-Seal, sync, validate, 3D map. Press D to come back.)</aside>
+</section>
+
+<!-- 11 impact · design/pitch/slides/11-impact.js -->
+<section id="impact" class="slide-main" data-bg="1400,540,1500" data-contour="2.2,760,-340,0.22" data-time="25">
+  <p class="a t-kicker nw" style="left:140px;top:150px" data-rise>Impact</p>
+  <h2 class="a t-headline c-white" style="left:140px;top:196px;width:760px" data-rise>Proof for everyone who plants.</h2>
+  <p class="a t-hero c-amber nw" style="left:130px;top:522px;font-size:150px;line-height:156px" data-k="ngp.spendB" data-f="pesoB">₱47.22B</p>
+  <p class="a t-body c-white" style="left:140px;top:688px;width:740px;font-size:28px;line-height:38px" data-rise data-at="0.6">went into the National Greening Program in 2011–2019. SibolTrack shows what actually survived.</p>
+  <p class="a t-note c-mist3 nw" style="left:140px;top:778px" data-rise data-at="0.7">[1] COA performance audit of the NGP, 2019</p>
+  <div class="glass flex-v group" style="left:1000px;top:150px"><span class="icon-tile t68"><i data-icon="footprints" class="i34" style="color:#A6EDBE"></i></span><p class="t-card c-white">Field officers</p><p class="group-line">One trip per visit. Offline, guided, done.</p></div>
+  <div class="glass flex-v group" style="left:1400px;top:150px"><span class="icon-tile t68"><i data-icon="landmark" class="i34" style="color:#A6EDBE"></i></span><p class="t-card c-white">PENRO and inspectors</p><p class="group-line">Release payments on confirmed evidence, under the 85% rule.</p></div>
+  <div class="glass flex-v group" style="left:1000px;top:530px"><span class="icon-tile t68"><i data-icon="users-round" class="i34" style="color:#A6EDBE"></i></span><p class="t-card c-white">POs and planters</p><p class="group-line">Proof of their own work. Protection from false claims.</p></div>
+  <div class="glass flex-v group" style="left:1400px;top:530px"><span class="icon-tile t68"><i data-icon="scale" class="i34" style="color:#A6EDBE"></i></span><p class="t-card c-white">COA and the public</p><p class="group-line">A traceable record, from planting to establishment.</p></div>
+  <div class="sib">
+    <img class="sibol" src="assets/mascot/sibol_healthy.svg" alt="Sibol celebrating" style="left:40px;top:850px;width:200px;height:200px">
+    <div class="bubble" style="left:190px;top:856px">Para sa lahat ito!</div>
+  </div>
+  <aside class="notes">Who gains? Field officers make one trip per visit. PENRO and the inspection committee release payments on confirmed evidence. Planters and people's organizations get proof of their own work. And COA and the public get a traceable record. 47 billion pesos went into the National Greening Program. SibolTrack shows what actually survived.</aside>
+</section>
+
+<!-- 12 vision · design/pitch/slides/12-close.js -->
+<section id="close" class="slide-main" data-bg="1560,520,1400" data-contour="2.4,760,-330,0.24" data-time="15">
+  <h2 class="a t-statement c-white" style="left:132px;top:130px;width:1120px;font-size:112px;line-height:118px" data-rise>Every seedling, accounted for.</h2>
+  <svg class="a tl-line" style="left:180px;top:517px" width="940" height="6" viewBox="0 0 940 6" fill="none"><path class="tl-solid" d="M0,3 H610" stroke="#7DD89B" stroke-width="4" stroke-linecap="round"/><path class="tl-dash" d="M610,3 H940" stroke="#7DD89B" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+  <div class="tl-node" style="left:166px"><i class="tl-dot"></i><p class="t-note c-mist2 tl-date">Jul 2025</p><span class="tl-planted"><i data-icon="sprout" style="width:26px;height:26px;color:#A6EDBE"></i>Planted</span><p class="t-note c-mist2 tl-sub" style="top:162px">Grid R14 · T07</p></div>
+  <div class="tl-node" style="left:466px"><i class="tl-dot"></i><p class="t-note c-mist2 tl-date">Jul 2026</p><span class="vchip" style="--c:var(--st-alive)"><i data-icon="circle-check"></i>Buhay</span><p class="t-note c-mist2 tl-sub">validated</p></div>
+  <div class="tl-node" style="left:776px"><i class="tl-dot"></i><p class="t-note c-mist2 tl-date">Nov 2026</p><span class="vchip dark" style="--c:var(--st-stressed)"><i data-icon="triangle-alert"></i>Nanghihina</span><p class="t-note c-mist2 tl-sub">scratch test green</p></div>
+  <div class="tl-node" style="left:1106px"><i class="tl-dot target"></i><p class="t-note tl-date c-amber">Jul 2028</p><span class="vchip" style="--c:var(--st-established)"><i data-icon="award"></i>Matatag na</span><p class="t-note c-mist2 tl-sub">year 3 · target</p></div>
+  <div class="sib">
+    <img class="a sib-was" src="assets/mascot/sibol_stressed.svg" alt="" style="left:1350px;top:300px;width:400px;height:400px;opacity:0">
+    <img class="sibol" src="assets/mascot/sibol_established.svg" alt="Sibol, established" style="left:1350px;top:300px;width:400px;height:400px">
+    <div class="bubble" style="left:1586px;top:270px">Matatag na ako!</div>
+  </div>
+  <div class="a flex-h bridge" style="left:140px;top:780px;gap:18px" data-rise data-at="2.0">
+    <i class="bridge-rule"></i>
+    <p class="t-subhead c-white" style="font-size:40px;line-height:50px">Year 3 decides whether planters get paid.<br>Now that number can be trusted.</p>
+  </div>
+  <aside class="notes">And R14-T07? It was planted in July 2025, confirmed alive in 2026, and survived its first dry season. In July 2028, at year 3, an officer can mark it Matatag na, established. Year 3 decides whether planters get paid. Now that number can be trusted.</aside>
+</section>
+
+<!-- 13 call to action · design/pitch/slides/13-cta.js -->
+<section id="cta" class="slide-main" data-vignette="0" data-time="15">
+  <div class="a cta-photo" style="left:860px;top:0;width:1060px;height:1080px"><img src="assets/img/04b-after-year3.jpg" alt="A young forest at year 3 (AI concept image)"></div>
+  <i class="a cta-fade" style="left:860px;top:0;width:1060px;height:1080px"></i>
+  <i class="a cta-floor" style="left:0;top:720px;width:1920px;height:360px"></i>
+  <img class="bg-contour" src="assets/brand/contour.svg" alt="" style="left:-420px;top:360px;width:1360px;height:1360px;opacity:.18">
+  <span class="ai-concept" style="left:1660px;top:40px"><i data-icon="sparkles"></i>AI concept image</span>
+  <p class="a t-kicker nw" style="left:140px;top:150px" data-rise>The ask</p>
+  <h2 class="a t-statement c-white" style="left:132px;top:190px;width:860px;font-size:112px;line-height:118px" data-rise>Pilot SibolTrack with us.</h2>
+  <p class="a t-body c-mist2" style="left:140px;top:450px;width:760px;font-size:32px;line-height:44px" data-rise>One plantation. One dry season. Every seedling, accounted for.</p>
+  <div class="glass flex-h ask" style="left:140px;top:582px"><span class="ask-n">1</span><p>A pilot site and its plantation data</p></div>
+  <div class="glass flex-h ask" style="left:140px;top:678px"><span class="ask-n">2</span><p>Two field officers for one season</p></div>
+  <div class="glass flex-h ask" style="left:140px;top:774px"><span class="ask-n">3</span><p>A forester to label our first photos</p></div>
+  <div class="sib">
+    <img class="sibol" src="assets/mascot/sibol_healthy.svg" alt="Sibol, ready to go" style="left:1300px;top:500px;width:340px;height:340px">
+    <div class="bubble" style="left:1536px;top:490px">Tara na!</div>
+  </div>
+  <p class="a t-subhead c-white nw" style="right:120px;top:862px;font-size:56px;line-height:64px" data-rise data-at="1.6">Salamat po.</p>
+  <img class="a" src="assets/brand/logo-mark-reversed.svg" alt="" style="left:140px;top:930px;width:64px;height:64px">
+  <div class="a flex-v" style="left:224px;top:934px;gap:4px" data-rise data-at="1.8">
+    <p class="t-kicker">Team Agent 007</p>
+    <p class="t-note c-white nw" style="font-size:22px;line-height:30px">Robert Maestro Jr. · Raffy Francisco · Joshua Ramos · Johnpaul Auguis · Cresencio Basilan</p>
+  </div>
+  <aside class="notes">So here is our ask. Pilot SibolTrack with us: one plantation, one dry season. We need a pilot site and its plantation data, two field officers for one season, and a forester to label our first photos. Every seedling, accounted for. Salamat po.</aside>
+</section>
+
 <!-- ===== Q&A (14): opened from the Q menu; not counted ===== -->
 
 </div></div>
