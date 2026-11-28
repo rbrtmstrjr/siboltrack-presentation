@@ -1,0 +1,172 @@
+/* SibolTrack pitch deck: brand tokens, shared components and per-slide layout.
+   Every rule describes a slide's FINAL state (the approved Figma page). deck.js only animates into it.
+   Coordinates are the Figma generator's (design/pitch/slides/*.js), in px of the 1920 x 1080 frame. */
+
+/* ---------- fonts (self-hosted: works with no internet) ---------- */
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: normal; font-display: block; src: url('assets/fonts/Poppins_400Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: italic; font-display: block; src: url('assets/fonts/Poppins_400Italic.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-style: normal; font-display: block; src: url('assets/fonts/Poppins_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-style: normal; font-display: block; src: url('assets/fonts/Poppins_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-style: normal; font-display: block; src: url('assets/fonts/Poppins_700Bold.ttf') format('truetype'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-style: normal; font-display: block; src: url('assets/fonts/IBMPlexMono_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 600; font-style: normal; font-display: block; src: url('assets/fonts/IBMPlexMono_600SemiBold.ttf') format('truetype'); }
+
+/* ---------- tokens (docs/2026-11-27-sibol-track-brand-tokens.md) ---------- */
+:root {
+  --forest: #00311A;                 /* surface/brand */
+  --mist: #EAF5EC; --mist-2: #A3C2AC; --mist-3: #6E8F79;
+  --amber: #FFC24B; --amber-soft: #FFD38A; --amber-deep: #E08E0B; --amber-ink: #7A4E00;
+  --g100: #D7F5DF; --g200: #B1EAC2; --g300: #7DD89B; --g400: #45BF6E; --g500: #22A04F; --g600: #168340; --g800: #14532E;
+  --teal: #0FA3A3; --teal-soft: #8FE3DC; --teal-ink: #0B6464;
+  --ai: #6E56CF; --ai-ink: #5B45B8; --ai-soft: #D2C8FF; --ai-dash: #B9A8FF; --ai-tint: #F1EEFB;
+  --red-soft: #FFB3B3; --red-line: #FF8A85; --red: #E5484D;
+  --ink: #0E2318; --ink-2: #4A5E52; --ink-3: #889A8E;
+  --paper: #F4F8F2; --paper-sunken: #E8F0E6; --hairline: #D4E1D1; --paper-strong: #AFC2AB;
+  /* status (validated solid / AI dot) */
+  --st-alive: #22A04F; --st-stressed: #F2A20C; --st-dead: #B42318; --st-missing: #8C968F; --st-replaced: #6E56CF;
+  --st-established: #0F6B3A; --st-newly: #8BC34A; --st-possibly-dead: #E5484D; --st-unable: #9AA59E;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --words: 'Poppins', system-ui, sans-serif;
+  --nums: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* ---------- page and the 1920 x 1080 Reveal frame ---------- */
+html, body { margin: 0; background: #001A0E; }
+.reveal { font-family: var(--words); color: var(--mist); }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { width: 1920px; height: 1080px; padding: 0; top: 0 !important; box-sizing: border-box; overflow: hidden; background: var(--forest); }
+.reveal .slides > section.slide-q { background: var(--paper); color: var(--ink); }
+:where(.reveal) img { margin: 0; max-width: none; max-height: none; }
+:where(.reveal) :where(h1, h2, h3, h4, p, ul, li, figure) { margin: 0; padding: 0; }
+.reveal ul { list-style: none; }
+.a { position: absolute; }
+.nw { white-space: nowrap; }
+
+/* ---------- pitch text styles (Figma "Pitch / ...") ---------- */
+.t-statement { font-weight: 700; font-size: 132px; line-height: 136px; letter-spacing: -0.025em; }
+.t-headline  { font-weight: 700; font-size: 84px;  line-height: 94px;  letter-spacing: -0.015em; }
+.t-subhead   { font-weight: 500; font-size: 40px;  line-height: 52px;  letter-spacing: -0.005em; }
+.t-body      { font-weight: 400; font-size: 30px;  line-height: 42px; }
+.t-card      { font-weight: 600; font-size: 32px;  line-height: 40px;  letter-spacing: -0.005em; }
+.t-bubble    { font-weight: 600; font-size: 28px;  line-height: 34px; }
+.t-hero      { font-family: var(--nums); font-weight: 600; font-size: 200px; line-height: 200px; letter-spacing: -0.04em; }
+.t-numl      { font-family: var(--nums); font-weight: 600; font-size: 64px;  line-height: 72px;  letter-spacing: -0.02em; }
+.t-kicker    { font-family: var(--nums); font-weight: 600; font-size: 22px;  line-height: 28px;  letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
+.t-monol     { font-family: var(--nums); font-weight: 500; font-size: 28px;  line-height: 36px; }
+.t-note      { font-family: var(--nums); font-weight: 500; font-size: 20px;  line-height: 28px; }
+.t-coord     { font-family: var(--nums); font-weight: 500; font-size: 12px;  line-height: 16px; }   /* app "coordinate" style */
+.t-label     { font-weight: 600; font-size: 14px; line-height: 20px; }                              /* app "label" style */
+.c-white { color: #fff; } .c-mist { color: var(--mist); } .c-mist2 { color: var(--mist-2); } .c-mist3 { color: var(--mist-3); }
+.c-amber { color: var(--amber); } .c-g300 { color: var(--g300); } .c-ink { color: var(--ink); } .c-ink2 { color: var(--ink-2); } .c-ink3 { color: var(--ink-3); }
+
+/* ---------- backgrounds (built by deck.js from data-bg / data-contour) ---------- */
+.bg-glow { position: absolute; border-radius: 50%; pointer-events: none; }
+.bg-contour { position: absolute; pointer-events: none; }
+.bg-vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(farthest-side, rgba(0, 26, 13, 0) 55%, rgba(0, 18, 8, .55) 100%); }
+
+/* ---------- page furniture: progress line + page number (main slides) ---------- */
+.chrome-track { position: absolute; left: 0; top: 0; width: 1920px; height: 6px; background: rgba(255, 255, 255, .06); }
+.chrome-bar { position: absolute; left: 0; top: 0; height: 6px; background: var(--amber); transform-origin: left center; }
+.chrome-num { position: absolute; right: 72px; top: 996px; font-family: var(--nums); font-weight: 500; font-size: 20px; line-height: 28px; color: var(--mist-3); }
+
+/* ---------- icons ---------- */
+[data-icon] { display: inline-block; line-height: 0; flex: none; }
+[data-icon] svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- clear glass (dashboard recipe, user-tuned 30%): content on it is light ---------- */
+.glass { position: absolute; box-sizing: border-box; border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .19), rgba(241, 248, 243, .13)), rgba(6, 24, 15, .10);
+  box-shadow: 0 14px 40px rgba(3, 18, 10, .24), inset 0 1px 0 rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); }
+.glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .26));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.flex-v { display: flex; flex-direction: column; }
+.flex-h { display: flex; flex-direction: row; align-items: center; }
+
+/* ---------- Sibol + speech bubble ---------- */
+.sib { position: absolute; inset: 0; pointer-events: none; }
+.sibol { position: absolute; pointer-events: auto; cursor: pointer; transform-origin: 50% 88%; }
+.bubble { position: absolute; pointer-events: auto; white-space: nowrap; background: #fff; color: var(--ink); border-radius: 28px; padding: 18px 28px;
+  font-weight: 600; font-size: 28px; line-height: 34px; box-shadow: 0 10px 28px rgba(0, 20, 10, .28); transform-origin: 0% 100%; }
+.bubble::after { content: ''; position: absolute; left: 22px; top: 56px; width: 34px; height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='30'%3E%3Cpath d='M2,0 C10,14 6,24 0,30 C14,26 26,16 34,0 Z' fill='%23fff'/%3E%3C/svg%3E") no-repeat; }
+html:not(.still) .sibol.idle { animation: sway 4.2s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+
+/* ---------- status chips: the apps' three looks, scaled with --k (2 = stage size) ---------- */
+.vchip, .aichip, .offchip, .seal, .ailabel { --k: 2; display: inline-flex; align-items: center; box-sizing: border-box; white-space: nowrap; }
+.vchip, .aichip, .offchip, .seal { gap: calc(6px * var(--k)); padding: calc(5px * var(--k)) calc(11px * var(--k)); border-radius: 999px;
+  font-weight: 600; font-size: calc(13px * var(--k)); line-height: calc(18px * var(--k)); }
+.vchip { background: var(--c); color: #fff; }
+.vchip.dark { color: var(--ink); }
+.vchip [data-icon] { width: calc(15px * var(--k)); height: calc(15px * var(--k)); }
+.aichip { background: #fff; color: var(--ink); border: calc(1.5px * var(--k)) dashed var(--c); }
+.aichip .dot { width: calc(8px * var(--k)); height: calc(8px * var(--k)); border-radius: 50%; background: var(--c); }
+.offchip { background: #fff; color: var(--ink); border: calc(1.5px * var(--k)) solid var(--c); }
+.offchip [data-icon] { width: calc(14px * var(--k)); height: calc(14px * var(--k)); color: var(--ink-2); }
+.seal { border: calc(1px * var(--k)) solid; }
+.seal [data-icon] { width: calc(15px * var(--k)); height: calc(15px * var(--k)); }
+.seal.review { background: #FFF1D6; border-color: var(--amber-deep); color: var(--amber-ink); }
+.seal.verified { background: #DDF4F4; border-color: var(--teal); color: var(--teal-ink); }
+.ailabel { gap: calc(5px * var(--k)); padding: calc(3px * var(--k)) calc(8px * var(--k)); border-radius: calc(6px * var(--k)); background: var(--ai-tint);
+  border: calc(1px * var(--k)) dashed rgba(110, 86, 207, .6); color: var(--ai-ink);
+  font-family: var(--nums); font-weight: 500; font-size: calc(10px * var(--k)); line-height: calc(14px * var(--k)); letter-spacing: .06em; text-transform: uppercase; }
+.ailabel [data-icon] { width: calc(13px * var(--k)); height: calc(13px * var(--k)); }
+
+/* ---------- AI concept label (on every AI-generated image) ---------- */
+.ai-concept { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: rgba(6, 24, 15, .72);
+  font-family: var(--nums); font-weight: 500; font-size: 16px; line-height: 20px; color: #fff; white-space: nowrap; }
+.ai-concept [data-icon] { width: 16px; height: 16px; color: var(--ai-soft); }
+
+/* ---------- device frames (real screens exported from Figma pages 11 and 12) ---------- */
+.phone { position: absolute; width: 414px; height: 870px; border-radius: 62px; background: #07140D; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .16), 0 30px 70px rgba(0, 13, 5, .55); transform-origin: 0 0; }
+.phone > img { position: absolute; left: 12px; top: 13px; width: 390px; height: 844px; border-radius: 50px; }
+.phone::after { content: ''; position: absolute; left: 159px; top: 24px; width: 96px; height: 26px; border-radius: 13px; background: #000; }
+.browser { position: absolute; width: 1460px; height: 964px; border-radius: 22px; background: #0B1F15; overflow: hidden; transform-origin: 0 0;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .16), 0 30px 80px rgba(0, 13, 5, .5); }
+.browser > img { position: absolute; left: 10px; top: 54px; width: 1440px; height: 900px; border-radius: 12px; }
+.browser .dots { position: absolute; left: 22px; top: 21px; display: flex; gap: 10px; }
+.browser .dots i { width: 14px; height: 14px; border-radius: 50%; }
+.browser .url { position: absolute; left: 108px; top: 13px; height: 30px; padding: 0 16px; border-radius: 15px; background: rgba(255, 255, 255, .08); display: flex; align-items: center; gap: 8px;
+  font-family: var(--nums); font-weight: 500; font-size: 14px; color: var(--mist-2); white-space: nowrap; }
+.browser .url [data-icon] { width: 14px; height: 14px; }
+
+/* ---------- misc shared ---------- */
+.icon-tile { display: grid; place-items: center; flex: none; background: rgba(255, 255, 255, .1); border-radius: 18px; }
+.dot { display: inline-block; border-radius: 50%; flex: none; }
+.callout { position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 16px; background: #fff; color: var(--forest);
+  font-weight: 600; font-size: 22px; line-height: 28px; white-space: nowrap; box-shadow: 0 12px 32px rgba(8, 31, 18, .22); }
+.callout.amber { background: var(--amber); }
+.callout [data-icon] { width: 24px; height: 24px; }
+
+/* ---------- overlays: Q menu, help, timer (outside the scaled slide, so sizes are viewport-relative) ---------- */
+.overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(0, 20, 10, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-family: var(--words); }
+.overlay[hidden], #timer[hidden] { display: none; }
+.ov-card { width: min(88vw, 1200px); max-height: 86vh; overflow: auto; box-sizing: border-box; padding: 28px 32px; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .4); }
+.ov-card .t-kicker { color: var(--g600); font-size: 14px; line-height: 20px; margin-bottom: 16px; }
+.qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.qitem { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--hairline); background: var(--paper); cursor: pointer; font: inherit; color: var(--ink); }
+.qitem:hover, .qitem:focus-visible { border-color: var(--g400); background: var(--g100); outline: none; }
+.qn { font-family: var(--nums); font-weight: 600; font-size: 13px; color: var(--g600); }
+.qt { font-weight: 600; font-size: 16px; line-height: 22px; }
+.help-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0; font-size: 16px; }
+.help-card dt { font-family: var(--nums); font-weight: 600; color: var(--g600); }
+.help-card dd { margin: 0; }
+#timer { position: fixed; right: 18px; top: 18px; z-index: 40; min-width: 120px; padding: 10px 14px 12px; border-radius: 14px; background: rgba(0, 20, 10, .78); color: #fff; font-family: var(--nums); font-weight: 600; font-size: 22px; }
+#timer i { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+#timer b { display: block; height: 100%; background: var(--g400); transform-origin: left; transform: scaleX(0); }
+#timer[data-zone="amber"] b { background: var(--amber); }
+#timer[data-zone="red"] b { background: var(--red); }
+#timer[data-zone="red"] #timerLabel { color: var(--red-soft); }
+
+/* ===== per-slide layout: each task appends its slides below ===== */
+
+/* 01 cover */
+#cover .wordmark .track { font-weight: 600; color: var(--g300); }
+#cover .fil { font-style: italic; font-weight: 400; }
+#cover .ring { position: absolute; border-radius: 50%; background: var(--amber); }
+#cover .plot-tag { display: flex; width: max-content; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 16px; transform: translateX(-50%); }
+#cover .plot-tag [data-icon] { width: 22px; height: 22px; color: var(--amber); }
+#cover .plot-tag span { font-family: var(--nums); font-weight: 500; font-size: 20px; line-height: 26px; color: #fff; white-space: nowrap; }
