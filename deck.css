@@ -31,7 +31,8 @@
 }
 
 /* ---------- page and the 1920 x 1080 Reveal frame ---------- */
-html, body { margin: 0; background: #001A0E; }
+/* letterbox (outside the 16:9 frame) takes the current slide's own background: forest, or paper on the Q&A pages */
+html, body, .reveal-viewport { margin: 0; background: var(--letterbox, #001F10) !important; }
 .reveal { font-family: var(--words); color: var(--mist); }
 .reveal .slides { text-align: left; }
 .reveal .slides > section { width: 1920px; height: 1080px; padding: 0; top: 0 !important; box-sizing: border-box; overflow: hidden; background: var(--forest); }

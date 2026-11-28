@@ -380,6 +380,7 @@
   function onSlide(slide) {
     if (!slide) return;
     if (!slide.hasAttribute('data-appendix')) lastMain = sections().indexOf(slide);
+    document.documentElement.style.setProperty('--letterbox', slide.hasAttribute('data-appendix') ? '#F4F8F2' : '#001F10'); // main: the vignetted edge colour, so the seam disappears
     enter(slide);
   }
   buildBackgrounds();
