@@ -61,6 +61,10 @@ def main():
     out += [copy(logo / 'logo-mark-reversed.svg', ASSETS / 'brand/logo-mark-reversed.svg'),
             copy(logo / 'logo-mark-primary.svg', ASSETS / 'brand/logo-mark-primary.svg'),
             copy(figma / 'brand/contour-on-brand.svg', ASSETS / 'brand/contour.svg')]
+    # the Q&A pages draw the same tile on paper in green/200 (#B1EAC2), as the Figma kit does (SP.qslide)
+    paper = ASSETS / 'brand/contour-paper.svg'
+    paper.write_text((figma / 'brand/contour-on-brand.svg').read_text(encoding='utf-8').replace('#22A04F', '#B1EAC2'), encoding='utf-8')
+    out.append(paper)
     for png in sorted((figma / 'screens').glob('*.png')):
         out.append(copy(png, ASSETS / 'img/screens' / png.name))
     isl = json.loads((PROJECT / 'design/mobile/assets/island.json').read_text(encoding='utf-8'))

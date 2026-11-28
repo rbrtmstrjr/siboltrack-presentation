@@ -74,7 +74,7 @@
       }
       if (s.dataset.contour) {
         const [sc, x, y, op] = s.dataset.contour.split(',').map(Number);
-        const c = document.createElement('img'); c.className = 'bg-contour'; c.alt = ''; c.src = 'assets/brand/contour.svg';
+        const c = document.createElement('img'); c.className = 'bg-contour'; c.alt = ''; c.src = s.dataset.contourSrc || 'assets/brand/contour.svg';
         Object.assign(c.style, { left: x + 'px', top: y + 'px', width: 680 * sc + 'px', height: 680 * sc + 'px', opacity: op });
         if (s.dataset.contourTint) c.style.filter = s.dataset.contourTint;
         frag.appendChild(c);
@@ -314,6 +314,14 @@
     tl.fromTo($$('.ask', s), { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out', stagger: 0.25, clearProps: 'transform,opacity' }, 0.7);
     tl.fromTo($('.bubble', s), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.4)', clearProps: 'transform,opacity' }, 1.4);
   };
+
+  /* Q&A pages: the shared frame (SP.qslide in the Figma kit): "Q&A · topic" kicker, title, paper contour, footer with Q number */
+  RENDER.push(() => {
+    appendix().forEach((s, i) => {
+      s.insertAdjacentHTML('afterbegin', `<p class="a t-kicker q-kick nw">Q&amp;A · ${s.dataset.topic}</p><h2 class="a q-title">${s.dataset.title}</h2>`);
+      s.insertAdjacentHTML('beforeend', `<div class="q-foot"><img src="assets/brand/logo-mark-primary.svg" alt=""><span class="wm">Sibol<b>Track</b></span><span class="n">· Q&amp;A ${pad(i + 1)}</span></div>`);
+    });
+  });
 
   /* ===== end of slide code ===== */
 

@@ -343,7 +343,158 @@
   <aside class="notes">So here is our ask. Pilot SibolTrack with us: one plantation, one dry season. We need a pilot site and its plantation data, two field officers for one season, and a forester to label our first photos. Every seedling, accounted for. Salamat po.</aside>
 </section>
 
-<!-- ===== Q&A (14): opened from the Q menu; not counted ===== -->
+<!-- ===== Q&A (14): opened from the Q menu; not counted · design/pitch/slides/q-pages.js
+     Each section gets its kicker, title and footer from data-topic / data-title (deck.js); content top = 248 px. ===== -->
+
+<section id="q-arch" class="slide-q" data-appendix data-topic="Architecture" data-title="How it works" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard q-col" style="left:120px;top:248px"><span class="q-tile"><i data-icon="smartphone"></i></span><p class="t-card c-ink">Field app</p><p class="t-note q-tech">Expo · React Native · offline SQLite</p><i class="q-gap6"></i>
+    <p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>Works with no signal</span></p><p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>Guided capture and Geo-Seal signing</span></p><p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>Sync queue: records, seal, photos; video on Wi-Fi only</span></p></div>
+  <i class="a q-arrow" data-icon="arrow-right" data-sw="2.6" style="left:642px;top:498px"></i>
+  <div class="lcard q-col" style="left:700px;top:248px"><span class="q-tile"><i data-icon="database"></i></span><p class="t-card c-ink">Backend</p><p class="t-note q-tech">Supabase · Postgres + PostGIS · Storage</p><i class="q-gap6"></i>
+    <p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>Row-level security by office and role</span></p><p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>Seal check, AI triage, import, report drafts</span></p><p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>Nightly automations: re-checks, alerts</span></p></div>
+  <i class="a q-arrow" data-icon="arrow-right" data-sw="2.6" style="left:1222px;top:498px"></i>
+  <div class="lcard q-col" style="left:1280px;top:248px"><span class="q-tile"><i data-icon="monitor"></i></span><p class="t-card c-ink">Dashboard</p><p class="t-note q-tech">Next.js · MapLibre + deck.gl 3D map</p><i class="q-gap6"></i>
+    <p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>Validation queue: people decide</span></p><p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>Survival with its 90% interval</span></p><p class="bul s24"><i data-icon="check" data-sw="2.6"></i><span>DENR import, reports, 3D map</span></p></div>
+  <div class="lcard q-strip" style="left:120px;top:820px;width:1660px"><i data-icon="lock-keyhole" class="i28 q-ic"></i><p>The AI is called only from the server. No AI or service keys on phones or in browsers.</p></div>
+</section>
+
+<section id="q-ai" class="slide-q" data-appendix data-topic="AI method" data-title="How the AI checks a photo" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard" style="left:120px;top:248px;width:1000px;gap:22px">
+    <div class="q-step"><span class="q-num">1</span><div><p class="q-st">Quality first</p><p class="q-sd">Each labelled view is rated usable or not: blur, light, framing.</p></div></div>
+    <div class="q-step"><span class="q-num">2</span><div><p class="q-st">Visible cues</p><p class="q-sd">Green leaves, yellowing, browning, wilting, broken stem, fire scar, erosion, pests.</p></div></div>
+    <div class="q-step"><span class="q-num">3</span><div><p class="q-st">A suggestion, or "cannot determine"</p><p class="q-sd">One of five classes: Bagong tanim, Buhay, Nanghihina, Mukhang patay, Hindi makita.</p></div></div>
+    <div class="q-step"><span class="q-num">4</span><div><p class="q-st">Three runs, agreement shown</p><p class="q-sd">The same request runs three times; the dashboard shows how many agree.</p></div></div>
+    <div class="q-step"><span class="q-num">5</span><div><p class="q-st">Asks for field tests</p><p class="q-sd">Scratch test, root check, specimen or revisit become tasks for people.</p></div></div>
+  </div>
+  <div class="a flex-v" style="left:1180px;top:248px;gap:24px">
+    <div class="lcard rel q-pending" style="width:620px;gap:12px"><span class="q-tag"><i data-icon="flask-conical"></i>Eval pending</span><p class="q-st">Accuracy on labelled seedling photos</p><p class="q-sd">Measured on a forester-labelled photo set before the event. We show our own measured numbers only.</p></div>
+    <div class="lcard rel" style="width:620px;gap:12px"><p class="q-st">What photos cannot tell</p>
+      <p class="bul s23 amber"><i data-icon="circle-help" data-sw="2.6"></i><span>Dead or just dormant (leaf drop)</span></p><p class="bul s23 amber"><i data-icon="circle-help" data-sw="2.6"></i><span>Root rot</span></p><p class="bul s23 amber"><i data-icon="circle-help" data-sw="2.6"></i><span>Fire damage under green leaves</span></p><p class="bul s23 amber"><i data-icon="circle-help" data-sw="2.6"></i><span>The exact pest species</span></p>
+      <p class="t-note q-tech">Always a field check.</p></div>
+  </div>
+</section>
+
+<section id="q-ethics" class="slide-q" data-appendix data-topic="Ethics" data-title="Responsible AI, built in" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard q-guard" style="left:120px;top:248px"><span class="q-tile"><i data-icon="database"></i></span><p class="q-gt">Two records, enforced in the database</p><p class="q-gd">The AI has no permission to write the official record. Only a person, through one checked step, can.</p></div>
+  <div class="lcard q-guard" style="left:970px;top:248px"><span class="q-tile"><i data-icon="spell-check"></i></span><p class="q-gt">A wording filter on all AI text</p><p class="q-gd">AI text never says dead, missing or violation. It says "possibly dead – field verification required".</p></div>
+  <div class="lcard q-guard" style="left:120px;top:528px"><span class="q-tile"><i data-icon="tag"></i></span><p class="q-gt">Every AI output is labelled</p><p class="q-gd">AI suggestions and report drafts carry an AI label, and the first AI draft of every report is kept.</p></div>
+  <div class="lcard q-guard" style="left:970px;top:528px"><span class="q-tile"><i data-icon="route"></i></span><p class="q-gt">Automations route work, never decide</p><p class="q-gd">Re-checks, alerts and payment flags go to people as tasks. No status changes without a person.</p></div>
+  <p class="a flex-h nw q-policy" style="left:120px;top:824px"><i data-icon="scale" class="q-ic" style="width:26px;height:26px"></i>Designed with DICT-CSC JMC No. 003, s. 2026 (responsible AI in government) and RA 10173 (Data Privacy Act) in mind.</p>
+</section>
+
+<section id="q-privacy" class="slide-q" data-appendix data-topic="Privacy and security" data-title="Privacy and security" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="a flex-v" style="left:120px;top:248px;width:1660px;gap:28px">
+    <div class="q-two">
+      <div class="lcard rel" style="gap:18px"><p class="flex-h" style="gap:16px"><span class="q-tile"><i data-icon="user-round"></i></span><span class="t-card c-ink">People</span></p>
+        <p class="bul s25"><i data-icon="check" data-sw="2.6"></i><span>Officers' live locations are never shown</span></p><p class="bul s25"><i data-icon="check" data-sw="2.6"></i><span>Walking tracks only to supervisors, after the visit</span></p><p class="bul s25"><i data-icon="check" data-sw="2.6"></i><span>Faces blurred when photos are exported</span></p><p class="bul s25"><i data-icon="check" data-sw="2.6"></i><span>Video is recorded without audio</span></p></div>
+      <div class="lcard rel" style="gap:18px"><p class="flex-h" style="gap:16px"><span class="q-tile"><i data-icon="shield-check"></i></span><span class="t-card c-ink">Data</span></p>
+        <p class="bul s25"><i data-icon="check" data-sw="2.6"></i><span>Row-level security: each office sees only its own records</span></p><p class="bul s25"><i data-icon="check" data-sw="2.6"></i><span>Roles: officer, supervisor, committee, admin, viewer</span></p><p class="bul s25"><i data-icon="check" data-sw="2.6"></i><span>Keys live only on the server</span></p><p class="bul s25"><i data-icon="check" data-sw="2.6"></i><span>Data residency: Supabase Singapore region, planned for the pilot</span></p></div>
+    </div>
+    <div class="lcard rel q-strip"><i data-icon="history" class="i28 q-ic"></i><p style="font-size:25px;line-height:34px">Every status change records who, when, why and the evidence. Imports and AI drafts are kept too.</p></div>
+  </div>
+  <div class="sib"><img class="sibol" src="assets/mascot/sibol_geoseal.svg" alt="Sibol with the Geo-Seal shield" style="left:110px;top:834px;width:210px;height:210px"><div class="bubble" style="left:278px;top:852px">Ligtas ang datos.</div></div>
+</section>
+
+<section id="q-cost" class="slide-q" data-appendix data-topic="Cost" data-title="What it costs to run" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard q-cost" style="left:120px;top:248px"><span class="q-tag plain">estimate</span><i class="q-gap8"></i><p class="q-big"><span data-k="cost.mbPerVisit" data-f="text">0.57</span><small> MB</small></p><p class="q-cl">per tree visit</p><p class="q-cs">With tiered capture. About 4.7 MB if every tree were filmed.</p></div>
+  <div class="lcard q-cost" style="left:542px;top:248px"><span class="q-tag plain">estimate</span><i class="q-gap8"></i><p class="q-big"><span data-k="cost.demoGB" data-f="text">0.71</span><small> GB</small></p><p class="q-cl">for the 1,250-tree demo</p><p class="q-cs">Fits the Supabase free plan (1 GB).</p></div>
+  <div class="lcard q-cost" style="left:964px;top:248px"><span class="q-tag plain">estimate</span><i class="q-gap8"></i><p class="q-big">~<span data-k="cost.penroGBYr" data-f="int">712</span><small> GB/yr</small></p><p class="q-cl">at PENRO scale</p><p class="q-cs">Assumes 1,000 ha and 2 visits a year. Supabase Pro or Cloudflare R2.</p></div>
+  <div class="lcard q-cost" style="left:1386px;top:248px"><span class="q-tag plain">estimate</span><i class="q-gap8"></i><p class="q-big">~$<span data-k="cost.aiPer1000" data-f="text">0.21</span></p><p class="q-cl">per 1,000 tree visits</p><p class="q-cs">AI on Haiku 5.5, the pilot plan. The demo uses a larger model for accuracy.</p></div>
+  <p class="a t-note c-ink2 nw" style="left:120px;top:648px;font-size:22px;line-height:30px">Estimates from the feature plan, to be confirmed with the pilot's real usage.</p>
+  <div class="lcard q-cmp" style="left:120px;top:694px;width:1660px">
+    <p class="flex-h"><span class="q-cmp-l">Tiered capture</span><i class="q-cmp-bar" style="width:125px;background:#168340"></i><span class="q-cmp-v">0.57 MB</span></p>
+    <p class="flex-h"><span class="q-cmp-l">Filming every tree</span><i class="q-cmp-bar" style="width:1034px;background:#AFC2AB"></i><span class="q-cmp-v">4.7 MB</span></p>
+  </div>
+  <div class="sib"><img class="sibol" src="assets/mascot/sibol_sync.svg" alt="Sibol, syncing later" style="left:110px;top:834px;width:210px;height:210px"><div class="bubble" style="left:278px;top:852px">Tipid sa data.</div></div>
+</section>
+
+<section id="q-import" class="slide-q" data-appendix data-topic="DENR data" data-title="Works with existing DENR data" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard" style="left:120px;top:248px;width:800px;gap:18px">
+    <p class="bul"><i data-icon="file-up" data-sw="2.6"></i><span>CSV, XLSX, KML/KMZ, GeoJSON, Shapefile, geotagged photos</span></p>
+    <p class="bul"><i data-icon="globe" data-sw="2.6"></i><span>WGS 84, PRS92 and UTM zone 51N, converted automatically</span></p>
+    <p class="bul"><i data-icon="list-checks" data-sw="2.6"></i><span>Checks: outside Marinduque, overlaps, duplicates, missing fields, impossible counts</span></p>
+    <p class="bul"><i data-icon="archive" data-sw="2.6"></i><span>Imported as "DENR legacy – unverified": never the validated record</span></p>
+    <p class="bul"><i data-icon="undo-2" data-sw="2.6"></i><span>Each plot gets a first-visit assignment; every batch can be undone</span></p>
+  </div>
+  <div class="browser" style="left:960px;top:248px;transform:scale(.57534)"><span class="dots"><i style="background:#FF6B6B"></i><i style="background:#FFC24B"></i><i style="background:#45BF6E"></i></span><span class="url"><i data-icon="lock-keyhole"></i>siboltrack · DENR-PENRO Marinduque</span><img src="assets/img/screens/d-i2.png" alt="Import wizard: check and preview"></div>
+</section>
+
+<section id="q-sampling" class="slide-q" data-appendix data-topic="Sampling" data-title="Who picks the trees for a closer look" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard q-table" style="left:120px;top:248px;width:1100px">
+    <p class="q-tr head"><span>Tier</span><span>Which trees</span><span>Time</span></p>
+    <p class="q-tr"><span>Tap</span><span>Every tree</span><span>~12 s</span></p>
+    <p class="q-tr"><span>Snap</span><span>20% of trees, picked by hash</span><span>~18 s</span></p>
+    <p class="q-tr"><span>Full 360°</span><span>~3% audit + every possibly-dead and monitoring tree</span><span>60–90 s</span></p>
+    <p class="q-tr"><span>Confirm-dead</span><span>Before any tree is marked dead: scratch test + sealed photo</span><span>as needed</span></p>
+  </div>
+  <div class="lcard" style="left:1240px;top:248px;width:560px;gap:16px"><span class="q-tile"><i data-icon="fingerprint"></i></span><p class="t-card c-ink">Nobody chooses</p><p class="q-gd">A hash of the tree ID and the visit cycle picks the trees, the same on the phone and the server. The server re-checks that no tree was downgraded.</p><p class="t-note q-tech">Percentages are settings per PENRO.</p></div>
+  <div class="sib"><img class="sibol" src="assets/mascot/sibol_healthy.svg" alt="Sibol" style="left:110px;top:834px;width:210px;height:210px"><div class="bubble" style="left:278px;top:852px">Walang pinipili.</div></div>
+</section>
+
+<section id="q-roadmap" class="slide-q" data-appendix data-topic="Roadmap" data-title="From demo to pilot" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard q-road on" style="left:120px;top:248px"><p class="t-kicker q-k">Now · Dec 2026</p><p class="q-rt">Demo build</p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>Offline field app with Geo-Seal</span></p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>Backend with AI triage</span></p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>Dashboard and 3D map</span></p></div>
+  <div class="lcard q-road" style="left:690px;top:248px"><p class="t-kicker q-k">Next</p><p class="q-rt">Pilot with PENRO Marinduque</p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>Real plots and QR stakes</span></p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>Stopwatch timing per tier</span></p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>A labelled photo set for the AI</span></p></div>
+  <div class="lcard q-road" style="left:1260px;top:248px"><p class="t-kicker q-k">Then</p><p class="q-rt">More PENROs</p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>Multi-office ready from day one</span></p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>Vector map tiles at scale</span></p><p class="bul s23"><i data-icon="check" data-sw="2.6"></i><span>Hardware-backed phone keys</span></p></div>
+  <div class="lcard q-strip white" style="left:120px;top:678px;width:1660px;gap:20px"><i data-icon="message-circle-question" class="i28 q-ic"></i><p style="font-size:23px;line-height:31px">What we need from PENRO: existing plantation data and its format · the survival rule in use · monitoring form fields · how trees are tagged · which species drop leaves in the dry season.</p></div>
+  <div class="sib"><img class="sibol" src="assets/mascot/sibol_navigate.svg" alt="Sibol" style="left:110px;top:834px;width:210px;height:210px"><div class="bubble" style="left:278px;top:852px">Tara, pilot na!</div></div>
+</section>
+
+<section id="q-team" class="slide-q" data-appendix data-topic="Team" data-title="Team Agent 007" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard q-person" style="left:120px;top:248px"><span class="q-av">RM</span><p>Robert Maestro Jr.</p><span class="q-role build">Build</span></div>
+  <div class="lcard q-person" style="left:456px;top:248px"><span class="q-av">RF</span><p>Raffy Francisco</p><span class="q-role build">Build</span></div>
+  <div class="lcard q-person" style="left:792px;top:248px"><span class="q-av">JR</span><p>Joshua Ramos</p><span class="q-role">Field testing</span></div>
+  <div class="lcard q-person" style="left:1128px;top:248px"><span class="q-av">JA</span><p>Johnpaul Auguis</p><span class="q-role">Field testing</span></div>
+  <div class="lcard q-person" style="left:1464px;top:248px"><span class="q-av">CB</span><p>Cresencio Basilan</p><span class="q-role">Field testing</span></div>
+  <p class="a t-note c-ink2 nw" style="left:120px;top:648px;font-size:22px;line-height:30px">DICT AI Innovation Challenge 2026 · MIMAROPA · Young Professionals · AIC-R4B-014 ReGrow Marinduque</p>
+  <div class="sib"><img class="sibol" src="assets/mascot/sibol_healthy.svg" alt="Sibol" style="left:110px;top:834px;width:210px;height:210px"><div class="bubble" style="left:278px;top:852px">Kami ang Agent 007!</div></div>
+</section>
+
+<section id="q-gap" class="slide-q" data-appendix data-topic="Existing tools" data-title="What exists today, and the gap" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="a flex-v" style="left:120px;top:248px;width:1680px;gap:24px">
+    <div class="lcard rel q-gaptable">
+      <p class="q-gr"><span>Planting-registration apps</span><span>Greenstand, TreeMapper, Veritree</span><span>Finding the same tree again is left to a person, with ~10 m GPS</span></p>
+      <p class="q-gr"><span>Drone and satellite AI</span><span>Land Life, WRI TerraMatch</span><span>See trees only after ~1 m (drones) or ~5 years (satellites)</span></p>
+      <p class="q-gr"><span>Offline GIS</span><span>QField, Forest Watcher, ArcGIS Field Maps</span><span>No plot assignments; Field Maps ~US$870 per seat per year</span></p>
+      <p class="q-gr"><span>Seedling photo AI</span><span>MORFO (announced)</span><span>No published method or accuracy</span></p>
+      <p class="q-gr"><span>DENR systems</span><span>LAWIN (SMART)</span><span>Built for patrols, not plot survival; SibolTrack exports to it</span></p>
+    </div>
+    <div class="lcard rel q-strip" style="gap:18px;background:#D7F5DF;border-color:#7DD89B"><i data-icon="search-check" class="q-ic" style="width:30px;height:30px"></i><p style="font-size:24px;line-height:32px">The gap, none found in our review: an offline return trip to an assigned plot, same-spot photos, sealed evidence, and AI that suggests but never decides.</p></div>
+  </div>
+  <div class="sib"><img class="sibol" src="assets/mascot/sibol_gps.svg" alt="Sibol" style="left:110px;top:834px;width:210px;height:210px"><div class="bubble" style="left:278px;top:852px">Ito ang kulang.</div></div>
+</section>
+
+<section id="q-sources" class="slide-q" data-appendix data-topic="Sources" data-title="Sources" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="lcard q-src" style="left:120px;top:248px;width:1680px">
+    <p><b>[1]</b><span>Commission on Audit, Performance Audit Report on the National Greening Program (PAO-2019-01), 2019. Pages 02, 11.</span></p>
+    <p><b>[6]</b><span>Opensignal, urban-rural 4G availability by region, Oct 2019. Page 03.</span></p>
+    <p><b>[7]</b><span>Forestry (Oxford Academic), smartphone GNSS accuracy in forest and open conditions. Page 03.</span></p>
+    <p><b>[8]</b><span>DENR-PENRO Marinduque, planting activity in Brgy. Lupac, Boac (4 m × 4 m), Jun 2026. Page 03.</span></p>
+    <p><b>[9]</b><span>Eco-Business, Philippine forest rangers (MIMAROPA ~6,063 ha per ranger). Page 03.</span></p>
+    <p><b>[14]–[19]</b><span>Greenstand, Land Life, QField, WRI Forest Watcher, Esri Field Maps, MORFO. Q&amp;A 10.</span></p>
+    <p><b>[28]</b><span>DICT-CSC Joint Memorandum Circular No. 003, s. 2026 (responsible AI in government). Q&amp;A 03.</span></p>
+    <p><b>[29]</b><span>Republic Act No. 10173, Data Privacy Act of 2012. Q&amp;A 03.</span></p>
+    <p><b>Plan</b><span>SibolTrack feature plan and architecture spec (27 Nov 2026): tiers, times, storage and cost estimates. Pages 09, Q&amp;A 05, 07.</span></p>
+  </div>
+  <div class="sib"><img class="sibol" src="assets/mascot/sibol_geoseal.svg" alt="Sibol" style="left:110px;top:834px;width:210px;height:210px"><div class="bubble" style="left:278px;top:852px">May pruweba lahat.</div></div>
+</section>
+
+<section id="q-demo-field" class="slide-q" data-appendix data-topic="Demo backup" data-title="If the live demo fails: in the field" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="phone" style="left:160px;top:238px;transform:scale(.72464)"><img src="assets/img/screens/m-b3.png" alt="Navigate offline"></div>
+  <div class="phone" style="left:580px;top:238px;transform:scale(.72464)"><img src="assets/img/screens/m-c2.png" alt="Tree check"></div>
+  <div class="phone" style="left:1000px;top:238px;transform:scale(.72464)"><img src="assets/img/screens/m-d2.png" alt="Guided 360 orbit"></div>
+  <div class="phone" style="left:1420px;top:238px;transform:scale(.72464)"><img src="assets/img/screens/m-d7.png" alt="Sealed and saved"></div>
+  <p class="a q-cap" style="left:160px;top:898px">1 · Navigate offline</p><p class="a q-cap" style="left:580px;top:898px">2 · Tree check</p><p class="a q-cap" style="left:1000px;top:898px">3 · Guided 360° orbit</p><p class="a q-cap" style="left:1420px;top:898px">4 · Sealed and saved</p>
+</section>
+
+<section id="q-demo-validate" class="slide-q" data-appendix data-topic="Demo backup" data-title="If the live demo fails: validate" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="browser" style="left:240px;top:238px;transform:scale(.73973)"><span class="dots"><i style="background:#FF6B6B"></i><i style="background:#FFC24B"></i><i style="background:#45BF6E"></i></span><span class="url"><i data-icon="lock-keyhole"></i>siboltrack · DENR-PENRO Marinduque</span><img src="assets/img/screens/d-d3.png" alt="Validation queue with R14-T07 open"></div>
+  <div class="lcard" style="left:1400px;top:248px;width:400px;gap:12px"><p class="t-card c-ink">R14-T07</p><p class="q-sd">AI says Mukhang patay; the officer's scratch test says Nanghihina. The supervisor decides.</p></div>
+</section>
+
+<section id="q-demo-map" class="slide-q" data-appendix data-topic="Demo backup" data-title="If the live demo fails: the 3D map" data-contour="1.6,1240,-360,0.5" data-contour-src="assets/brand/contour-paper.svg">
+  <div class="browser" style="left:240px;top:238px;transform:scale(.73973)"><span class="dots"><i style="background:#FF6B6B"></i><i style="background:#FFC24B"></i><i style="background:#45BF6E"></i></span><span class="url"><i data-icon="lock-keyhole"></i>siboltrack · DENR-PENRO Marinduque</span><img src="assets/img/screens/d-m2.png" alt="3D map, plot MQ-BUE-009 with tree pins"></div>
+  <div class="lcard" style="left:1400px;top:248px;width:400px;gap:12px"><p class="t-card c-ink">MQ-BUE-009</p><p class="q-sd">Every pin is one tree. Solid = confirmed; dashed = AI suggestion in review.</p></div>
+</section>
 
 </div></div>
 
