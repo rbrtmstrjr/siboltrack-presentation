@@ -167,7 +167,7 @@ html:not(.still) .sibol:hover { filter: drop-shadow(0 0 14px rgba(255, 194, 75, 
 
 /* 01 cover */
 #cover .wordmark .track { font-weight: 600; color: var(--g300); }
-#cover .fil { font-style: italic; font-weight: 400; }
+#cover .cover-divider { background: rgba(255, 255, 255, .28); }
 #cover .ring { position: absolute; border-radius: 50%; background: var(--amber); }
 #cover .plot-tag { display: flex; width: max-content; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 16px; transform: translateX(-50%); }
 #cover .plot-tag [data-icon] { width: 22px; height: 22px; color: var(--amber); }
@@ -273,16 +273,20 @@ html:not(.still) .sibol:hover { filter: drop-shadow(0 0 14px rgba(255, 194, 75, 
   font-weight: 600; font-size: 26px; line-height: 32px; color: #fff; white-space: nowrap; }
 #close .tl-sub { top: 170px; font-size: 20px; line-height: 26px; white-space: nowrap; }
 #close .bridge-rule { width: 6px; height: 96px; border-radius: 3px; background: var(--amber); flex: none; }
+#close .close-photo { overflow: hidden; }
+#close .close-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#close .close-fade { background: linear-gradient(90deg, rgba(0, 49, 26, 1) 0%, rgba(0, 49, 26, .86) 30%, rgba(0, 49, 26, .45) 60%, rgba(0, 49, 26, .3) 100%); }
 
 /* 13 call to action */
 #cta .cta-photo { overflow: hidden; }
-#cta .cta-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 60% 50%; }
-#cta .cta-fade { background: linear-gradient(90deg, rgba(0, 49, 26, 1) 0%, rgba(0, 49, 26, .62) 32%, rgba(0, 49, 26, .12) 62%, rgba(0, 49, 26, .18) 100%); }
+#cta .cta-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 60% 40%; }
+#cta .cta-fade { background: linear-gradient(90deg, rgba(0, 49, 26, 1) 0%, rgba(0, 49, 26, .62) 16%, rgba(0, 49, 26, .14) 34%, rgba(0, 49, 26, 0) 60%, rgba(0, 49, 26, .06) 100%); }
 #cta .cta-floor { background: linear-gradient(180deg, rgba(0, 49, 26, 0), rgba(0, 49, 26, .85)); }
-#cta .ask { width: 720px; gap: 20px; padding: 16px 24px; border-radius: 20px; }
-#cta .ask p { font-size: 28px; line-height: 36px; color: #fff; }
-#cta .ask-n { width: 48px; height: 48px; border-radius: 50%; background: var(--amber); display: grid; place-items: center; flex: none;
-  font-family: var(--nums); font-weight: 500; font-size: 22px; line-height: 28px; color: var(--forest); }
+
+/* 14 end card: SibolTrack × DENR (challenge owner) and the challenge */
+#end .end-name { text-align: center; }
+#end .wordmark .track { font-weight: 600; color: var(--g200); }
+#end .end-card { padding: 28px 56px; gap: 10px; align-items: center; text-align: center; border-radius: 24px; }
 
 /* ===== Q&A pages (light paper theme; Figma SP.qslide / SP.lcard / SP.bullet) ===== */
 .slide-q { color: var(--ink); }

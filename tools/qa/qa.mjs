@@ -42,8 +42,9 @@ await page.waitForFunction(() => window.__deckReady === true, null, { timeout: 3
 const verify = await page.evaluate(() => window.DECK.verify());
 if (verify.length) errors.push(...verify.map(v => 'DECK.verify: ' + v));
 
-const slides = await page.evaluate(() => [...document.querySelectorAll('.reveal .slides > section')].map((s, i) => ({ i, id: s.id, appx: s.hasAttribute('data-appendix') })));
+const slides = await page.evaluate(() => [...document.querySelectorAll('.reveal .slides > section')].map((s, i) => ({ i, id: s.id, appx: s.hasAttribute('data-appendix'), numbered: s.dataset.chrome !== '0' })));
 const main = slides.filter(s => !s.appx), appx = slides.filter(s => s.appx);
+const numbered = main.filter(s => s.numbered);   // the end card (data-chrome="0") is a main slide without a page number
 const figmaName = s => (s.appx ? `Q${String(appx.indexOf(s) + 1).padStart(2, '0')}-${s.id}.png` : `${String(main.indexOf(s) + 1).padStart(2, '0')}-${s.id}.png`);
 const report = [];
 
@@ -51,7 +52,7 @@ for (const s of slides) {
   if (only && !only.includes(s.id)) continue;
   await page.evaluate(i => Reveal.slide(i), s.i);
   await page.waitForTimeout(350);
-  const probs = await page.evaluate(({ id, appx, minFont, nMain, mainIdx }) => {
+  const probs = await page.evaluate(({ id, appx, minFont, nMain, mainIdx, isNumbered }) => {
     const sec = document.getElementById(id), S = sec.getBoundingClientRect(), k = S.width / 1920, p = [];
     for (const img of sec.querySelectorAll('img')) if (!img.complete || !img.naturalWidth) p.push('broken image ' + img.getAttribute('src'));
     for (const el of sec.querySelectorAll('*')) {
@@ -66,10 +67,10 @@ for (const s of slides) {
       }
     }
     for (const el of sec.querySelectorAll('[data-k]')) if (!el.textContent.trim()) p.push('unfilled [data-k] ' + el.dataset.k);
-    if (!appx) { const c = sec.querySelector('.chrome-num'); const want = `${String(mainIdx + 1).padStart(2, '0')} / ${nMain}`; if (!c || c.textContent !== want) p.push(`page number: want "${want}", got "${c && c.textContent}"`); }
-    else if (sec.querySelector('.chrome-num')) p.push('Q&A page must not show a page number');
+    if (!appx && isNumbered) { const c = sec.querySelector('.chrome-num'); const want = `${String(mainIdx + 1).padStart(2, '0')} / ${nMain}`; if (!c || c.textContent !== want) p.push(`page number: want "${want}", got "${c && c.textContent}"`); }
+    else if (sec.querySelector('.chrome-num')) p.push(appx ? 'Q&A page must not show a page number' : 'the end card must not show a page number');
     return p;
-  }, { id: s.id, appx: s.appx, minFont: MIN_FONT, nMain: main.length, mainIdx: main.indexOf(s) });
+  }, { id: s.id, appx: s.appx, minFont: MIN_FONT, nMain: numbered.length, mainIdx: numbered.indexOf(s), isNumbered: s.numbered });
   const shot = join(OUT, `${s.id}.png`);
   await page.screenshot({ path: shot });
   // side-by-side with the approved Figma page + a pixel difference score
@@ -101,7 +102,9 @@ if (!only) {
     const p = [], idx = id => [...document.querySelectorAll('.reveal .slides > section')].findIndex(s => s.id === id);
     const key = (k, code) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, keyCode: code, which: code, bubbles: true }));
     Reveal.slide(idx('cta')); key('ArrowRight', 39); await new Promise(r => setTimeout(r, 100));
-    if (Reveal.getCurrentSlide().id !== 'cta') p.push('clicker walked past the last main slide');
+    if (Reveal.getCurrentSlide().id !== 'end') p.push('the clicker did not move from slide 13 to the end card');
+    key('ArrowRight', 39); await new Promise(r => setTimeout(r, 100));
+    if (Reveal.getCurrentSlide().id !== 'end') p.push('clicker walked past the end card');
     Reveal.slide(idx('why')); key('q', 81); await new Promise(r => setTimeout(r, 50));
     if (document.getElementById('qmenu').hidden) p.push('Q did not open the Q menu');
     const btn = document.querySelectorAll('#qgrid .qitem')[4]; if (btn) btn.click(); await new Promise(r => setTimeout(r, 100));

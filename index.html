@@ -11,7 +11,7 @@
 <body>
 <div class="reveal"><div class="slides">
 
-<!-- ===== MAIN (13): layout and copy are the Figma generators' (design/pitch/slides/NN-*.js); CSS = final state ===== -->
+<!-- ===== MAIN (13 numbered + the unnumbered end card): layout and copy are the Figma generators' (design/pitch/slides/NN-*.js); CSS = final state ===== -->
 
 <!-- 01 cover · design/pitch/slides/01-cover.js -->
 <section id="cover" class="slide-main" data-bg="1440,600,1500" data-contour="2.4,760,-330,0.26" data-time="10">
@@ -41,9 +41,12 @@
     <path d="M141.167 140C154 130.667 165.667 119 172.667 102.667" stroke-width="4.66667" stroke-linecap="round" stroke="#071E13"/>
     <path d="M140 138.833C149.665 138.833 157.5 130.998 157.5 121.333C157.5 111.668 149.665 103.833 140 103.833C130.335 103.833 122.5 111.668 122.5 121.333C122.5 130.998 130.335 138.833 140 138.833Z" fill="#FFC24B" stroke-width="5.83333" stroke="#071E13"/>
   </svg>
+  <!-- DENR, the challenge owner, beside the mark after a thin divider (brand/partners/denr-logo.svg) -->
+  <i class="a cover-divider" style="left:318px;top:177px;width:2px;height:96px" data-fade data-at="0.5"></i>
+  <img class="a" src="assets/brand/denr-logo.svg" alt="DENR logo (challenge owner)" style="left:356px;top:163px;width:124px;height:124px" data-fade data-at="0.55">
   <h1 class="a t-statement wordmark nw c-white" style="left:132px;top:330px;font-size:168px;line-height:176px" data-rise>Sibol<span class="track">Track</span></h1>
   <p class="a t-subhead nw c-white" style="left:140px;top:530px;font-size:52px;line-height:64px" data-rise>Every seedling, accounted for.</p>
-  <p class="a t-subhead nw c-mist2 fil" style="left:140px;top:606px;font-size:36px;line-height:46px" data-rise>Balikan ang bawat punla</p>
+  <p class="a t-body c-mist2" style="left:140px;top:612px;width:860px;font-size:32px;line-height:44px" data-rise>An offline field app and AI-assisted dashboard that track the life cycle of every planted seedling.</p>
   <div class="a flex-v" style="left:140px;top:846px;gap:10px" data-rise>
     <p class="t-kicker">Team Agent 007</p>
     <p class="t-monol c-white nw">AIC-R4B-014 · ReGrow Marinduque</p>
@@ -122,7 +125,7 @@
   <div class="glass flex-v part" style="left:1380px;top:700px"><span class="icon-tile t60" style="background:rgba(255,194,75,.22)"><i data-icon="badge-check" class="i30" style="color:#FFD38A"></i></span><p class="t-card c-white">Dashboard</p><p class="part-line">People confirm. Survival counts confirmed records only.</p></div>
   <div class="sib">
     <img class="sibol" src="assets/mascot/sibol_navigate.svg" alt="Sibol walking to his plot" style="left:40px;top:772px;width:240px;height:240px">
-    <div class="bubble" style="left:208px;top:708px">Balikan natin ako!</div>
+    <div class="bubble" style="left:208px;top:708px">Balikan n'yo ako!</div>
   </div>
   <aside class="notes">SibolTrack makes the return trip reliable. A field app that works with no signal guides the officer back to every seedling. After sync, AI reads the photos and suggests a status. On the dashboard, people confirm, and survival counts confirmed records only.</aside>
 </section>
@@ -298,7 +301,15 @@
 </section>
 
 <!-- 12 vision · design/pitch/slides/12-close.js -->
-<section id="close" class="slide-main" data-bg="1560,520,1400" data-contour="2.4,760,-330,0.24" data-time="15">
+<section id="close" class="slide-main" data-vignette="0" data-time="15">
+  <!-- the plot three years on (04b, AI concept), under the glow, contour and vignette that SP.bg draws in Figma;
+       so those three are written here by hand (same values as data-bg="1560,520,1400" data-contour="2.4,760,-330,0.24") -->
+  <div class="a close-photo" style="left:760px;top:0;width:1160px;height:1080px"><img src="assets/img/04b-after-year3.jpg" alt="The plot three years on: young trees on the hillside (AI concept image)"></div>
+  <i class="a close-fade" style="left:760px;top:0;width:1160px;height:1080px"></i>
+  <div class="bg-glow" style="left:860px;top:-180px;width:1400px;height:1400px;background:radial-gradient(farthest-side, rgba(34,160,79,0.34), rgba(34,160,79,0))"></div>
+  <img class="bg-contour" src="assets/brand/contour.svg" alt="" style="left:760px;top:-330px;width:1632px;height:1632px;opacity:.24">
+  <div class="bg-vignette"></div>
+  <span class="ai-concept" style="left:1660px;top:40px"><i data-icon="sparkles"></i>AI concept image</span>
   <h2 class="a t-statement c-white" style="left:132px;top:130px;width:1120px;font-size:112px;line-height:118px" data-rise>Every seedling, accounted for.</h2>
   <svg class="a tl-line" style="left:180px;top:517px" width="940" height="6" viewBox="0 0 940 6" fill="none"><path class="tl-solid" d="M0,3 H610" stroke="#7DD89B" stroke-width="4" stroke-linecap="round"/><path class="tl-dash" d="M610,3 H940" stroke="#7DD89B" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
   <div class="tl-node" style="left:166px"><i class="tl-dot"></i><p class="t-note c-mist2 tl-date">Jul 2025</p><span class="tl-planted"><i data-icon="sprout" style="width:26px;height:26px;color:#A6EDBE"></i>Planted</span><p class="t-note c-mist2 tl-sub" style="top:162px">Grid R14 · T07</p></div>
@@ -319,28 +330,49 @@
 
 <!-- 13 call to action · design/pitch/slides/13-cta.js -->
 <section id="cta" class="slide-main" data-vignette="0" data-time="15">
-  <div class="a cta-photo" style="left:860px;top:0;width:1060px;height:1080px"><img src="assets/img/04b-after-year3.jpg" alt="A young forest at year 3 (AI concept image)"></div>
+  <div class="a cta-photo" style="left:860px;top:0;width:1060px;height:1080px"><img src="assets/img/09-girl-seedling.jpg" alt="A happy girl holding a tree seedling with its soil (AI concept image)"></div>
   <i class="a cta-fade" style="left:860px;top:0;width:1060px;height:1080px"></i>
   <i class="a cta-floor" style="left:0;top:720px;width:1920px;height:360px"></i>
   <img class="bg-contour" src="assets/brand/contour.svg" alt="" style="left:-420px;top:360px;width:1360px;height:1360px;opacity:.18">
   <span class="ai-concept" style="left:1660px;top:40px"><i data-icon="sparkles"></i>AI concept image</span>
-  <p class="a t-kicker nw" style="left:140px;top:150px" data-rise>The ask</p>
-  <h2 class="a t-statement c-white" style="left:132px;top:190px;width:860px;font-size:112px;line-height:118px" data-rise>Pilot SibolTrack with us.</h2>
-  <p class="a t-body c-mist2" style="left:140px;top:450px;width:760px;font-size:32px;line-height:44px" data-rise>One plantation. One dry season. Every seedling, accounted for.</p>
-  <div class="glass flex-h ask" style="left:140px;top:582px"><span class="ask-n">1</span><p>A pilot site and its plantation data</p></div>
-  <div class="glass flex-h ask" style="left:140px;top:678px"><span class="ask-n">2</span><p>Two field officers for one season</p></div>
-  <div class="glass flex-h ask" style="left:140px;top:774px"><span class="ask-n">3</span><p>A forester to label our first photos</p></div>
+  <p class="a t-kicker nw" style="left:140px;top:150px" data-rise>The ask · Pilot SibolTrack with us</p>
+  <h2 class="a t-statement c-white" style="left:132px;top:190px;width:1000px;font-size:104px;line-height:112px" data-rise>Para sa susunod na henerasyon.</h2>
+  <p class="a t-subhead c-g300 nw" style="left:140px;top:438px;font-size:40px;line-height:52px" data-rise>Alagaan ang kalikasan, para sa kinabukasan.</p>
   <div class="sib">
-    <img class="sibol" src="assets/mascot/sibol_healthy.svg" alt="Sibol, ready to go" style="left:1300px;top:500px;width:340px;height:340px">
-    <div class="bubble" style="left:1536px;top:490px">Tara na!</div>
+    <img class="sibol" src="assets/mascot/sibol_hello.svg" alt="Sibol waving" style="left:120px;top:570px;width:300px;height:300px">
+    <div class="bubble" style="left:318px;top:558px">Kasama n'yo ako!</div>
   </div>
-  <p class="a t-subhead c-white nw" style="right:120px;top:862px;font-size:56px;line-height:64px" data-rise data-at="1.6">Salamat po.</p>
   <img class="a" src="assets/brand/logo-mark-reversed.svg" alt="" style="left:140px;top:930px;width:64px;height:64px">
   <div class="a flex-v" style="left:224px;top:934px;gap:4px" data-rise data-at="1.8">
     <p class="t-kicker">Team Agent 007</p>
     <p class="t-note c-white nw" style="font-size:22px;line-height:30px">Robert Maestro Jr. · Raffy Francisco · Joshua Ramos · Johnpaul Auguis · Cresencio Basilan</p>
   </div>
-  <aside class="notes">Our ask: pilot SibolTrack with us, one plantation for one dry season. We need a pilot site and its data, two field officers, and a forester to label our first photos. Every seedling, accounted for. Salamat po.</aside>
+  <aside class="notes">Our ask: pilot SibolTrack with us, one plantation for one dry season, with two field officers and a forester. Para sa susunod na henerasyon. Alagaan natin ang kalikasan, para sa kinabukasan.</aside>
+</section>
+
+<!-- 14 end card (after 13, no page number; stays up during Q&A) · design/pitch/slides/14-end.js
+     DENR is shown as the challenge owner, never as an endorser; the mark is not altered. -->
+<section id="end" class="slide-main" data-chrome="0" data-bg="960,400,1700" data-contour="2.2,560,-320,0.2" data-time="10">
+  <img class="a" src="assets/brand/logo-mark-reversed.svg" alt="SibolTrack" style="left:580.5px;top:138px;width:300px;height:300px" data-pop data-at="0.2">
+  <h2 class="a t-statement wordmark nw c-white end-name" style="left:494px;top:460px;width:473px;font-size:88px;line-height:110px" data-rise>Sibol<span class="track">Track</span></h2>
+  <p class="a t-kicker nw end-name" style="left:494px;top:592px;width:473px;font-size:24px;line-height:30px" data-rise>Team Agent 007</p>
+  <p class="a t-statement c-mist3 end-name" style="left:922px;top:228px;width:77px;font-size:120px;line-height:120px" data-fade data-at="0.45">×</p>
+  <img class="a" src="assets/brand/denr-logo.svg" alt="DENR logo (challenge owner)" style="left:1049px;top:156px;width:278px;height:278px" data-pop data-at="0.55">
+  <h2 class="a t-statement nw c-white end-name" style="left:1040px;top:456px;width:296px;font-size:88px;line-height:110px" data-rise>DENR</h2>
+  <p class="a t-kicker nw end-name" style="left:1040px;top:588px;width:296px;font-size:24px;line-height:32px" data-rise>PENRO Marinduque</p>
+  <div class="glass flex-v end-card" style="left:360px;top:720px;width:1200px;height:222px" data-rise data-at="0.9">
+    <p class="t-kicker nw" style="font-size:18px;line-height:24px" data-small>Challenge bank · DICT AI Innovation Challenge 2026 · Region IV-B MIMAROPA</p>
+    <p class="t-numl c-amber nw" style="font-size:40px;line-height:48px">AIC-R4B-014</p>
+    <p class="t-card c-white" style="font-size:26px;line-height:36px">ReGrow Marinduque: AI-Enabled Tree Planting Survival<br>and Forest Growth Monitoring</p>
+  </div>
+  <div class="sib">
+    <!-- tilted 11° as tuned in Figma; the tilt lives on this wrapper so motion and the idle sway (transforms on the img) keep it -->
+    <div class="a" data-bleed style="left:-40.27px;top:682px;width:422.48px;height:422.48px;transform:rotate(11.02deg);transform-origin:0 0">
+      <img class="sibol" src="assets/mascot/sibol_hello.svg" alt="Sibol waving goodbye" style="left:0;top:0;width:100%;height:100%">
+    </div>
+    <div class="bubble" style="left:255px;top:804px">Salamat po!</div>
+  </div>
+  <aside class="notes">Salamat po. SibolTrack answers challenge AIC-R4B-014 of DENR-PENRO Marinduque. We would be happy to take your questions.</aside>
 </section>
 
 <!-- ===== Q&A (14): opened from the Q menu; not counted · design/pitch/slides/q-pages.js
