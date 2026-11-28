@@ -1,0 +1,50 @@
+/* SibolTrack pitch deck: every number on the slides, with its source. Slides read them through [data-k].
+   Never type a figure into index.html: add it here with a src, then bind it.
+   Sources follow the concept paper's numbering (Submission/SibolTrack - Concept Paper (AIC-R4B-014).pdf). */
+window.DECK = (function () {
+  'use strict';
+  const D = {
+    meta: { mainSlides: 13, slotSeconds: 600, timerAmber: 480, timerRed: 570,
+      src: 'DICT AIC 2026 mechanics: 8-10 min per team including the POC demo and Q&A' },
+
+    coa: { certified: 85, measured: 52.2, sites: 940, alive: 52, lost: 33, allowed: 15,
+      src: '[1] COA Performance Audit Report on the National Greening Program (PAO-2019-01), 2019: untenured sites issued Certificates of Site Development (>=85% survival) averaged 52.2% survival across 940 sites by 2018' },
+
+    why: { rural4g: 60, gpsHigh: 6.7, gpsLow: 4.5, grid: 4, haPerRanger: 6063, rangerBenchLow: 500, rangerBenchHigh: 1000,
+      src: '[6] Opensignal 2019 (MIMAROPA rural 4G below 60%); [7] Forestry (Oxford Academic), phone GNSS 4.5-6.7 m under canopy; [8] PENRO Marinduque, Brgy. Lupac planting 4 m x 4 m (Jun 2026); [9] Eco-Business, ~6,063 ha per ranger in MIMAROPA' },
+
+    office: { survival: 80.3, pm: 1.2, n: 3132, src: 'Demo data, dashboard screen D2 (Wilson 90% interval over the validated ledger)' },
+
+    tiers: { tapSecs: 12, snapSecs: 18, snapPct: 20, fullLow: 60, fullHigh: 90, auditPct: 3, avgSecs: 17, perDay: 720,
+      src: 'Feature plan v1 (27 Nov 2026) section 3.4: a model, to be checked with the Plan 09 stopwatch pilot' },
+
+    ngp: { spendB: 47.22, from: 2011, to: 2019, src: '[1] COA 2019: the NGP absorbed about PHP 47.22 billion in 2011-2019' },
+
+    cost: { mbPerVisit: 0.57, mbFilmAll: 4.7, demoGB: 0.71, demoTrees: 1250, freeGB: 1, penroGBYr: 712, aiPer1000: 0.21,
+      src: 'Feature plan v1 section 6 (model estimates; AI figure is Haiku 5.5, the pilot plan)' },
+
+    team: { name: 'Agent 007', members: ['Robert Maestro Jr.', 'Raffy Francisco', 'Joshua Ramos', 'Johnpaul Auguis', 'Cresencio Basilan'],
+      src: 'Team roster as of 27 Nov 2026' },
+  };
+
+  D.get = function (path) {
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), D);
+  };
+
+  /* self-check: the slides must never show numbers that contradict each other */
+  D.verify = function () {
+    const e = [];
+    const c = D.coa;
+    if (c.alive + c.lost + c.allowed !== 100) e.push('coa: alive + lost + allowed must be 100 seedlings');
+    if (c.alive + c.lost !== c.certified) e.push('coa: alive + lost must equal the certified 85');
+    if (Math.round(c.measured) !== c.alive) e.push('coa: the 52 dots must round the measured 52.2%');
+    const t = D.tiers;
+    if (!(t.tapSecs < t.snapSecs && t.snapSecs < t.fullLow && t.fullLow < t.fullHigh)) e.push('tiers: times must rise tap < snap < full');
+    if (!(t.avgSecs > t.tapSecs && t.avgSecs < t.snapSecs)) e.push('tiers: the average must sit between tap and snap');
+    if (D.meta.timerAmber >= D.meta.timerRed || D.meta.timerRed >= D.meta.slotSeconds) e.push('meta: timer zones out of order');
+    if (D.team.members.length !== 5) e.push('team: the event requires 5 members');
+    for (const [k, v] of Object.entries(D)) if (v && typeof v === 'object' && !Array.isArray(v) && !v.src) e.push(`${k}: missing src`);
+    return e;
+  };
+  return D;
+})();

@@ -1,0 +1,7 @@
+{
+  "name": "siboltrack-deck-qa",
+  "private": true,
+  "type": "module",
+  "description": "Browser QA for the SibolTrack pitch deck (drives the installed Microsoft Edge)",
+  "devDependencies": { "playwright-core": "1.49.1" }
+}
