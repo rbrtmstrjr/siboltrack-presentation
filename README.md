@@ -45,7 +45,7 @@ Speaker notes are written to fit each slide's time (140 words a minute); QA chec
 | `deck.css` | Brand tokens, shared components, per-slide layout. It always holds each slide's FINAL state |
 | `deck.js` | Engine: backgrounds, island, page furniture, Sibol, signature motions (`ANIM`), Q menu, timer, keys |
 | `deck-data.js` | Every number with its source, plus `DECK.verify()`. Never type a figure into the HTML |
-| `assets/` | Vendor libraries, fonts (OFL), Lucide icons (ISC), Sibol SVGs, logo, contour tile, real app screens exported from Figma |
+| `assets/` | Vendor libraries, fonts (OFL), Lucide icons (ISC), Sibol SVGs (Butil, the bean: `brand/mascot-sibol/butil/`), logo, contour tile, real app screens exported from Figma |
 | `scripts/import_assets.py` | Rebuilds `assets/` from its sources, read-only on them |
 | `scripts/check_claims.py` | Claims guard. It fails on: an em dash, "tamper-proof", an absolute offline claim, AI said to decide, or an accuracy figure |
 | `tools/qa/qa.mjs` | Browser QA. Edge, `file://`, network blocked |
