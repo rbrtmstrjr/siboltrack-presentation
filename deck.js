@@ -391,10 +391,34 @@
   function toggleTimer() { timerEl.hidden = !timerEl.hidden; if (!timerEl.hidden && !t0) resetTimer(); }
   function resetTimer() { t0 = Date.now(); if (!tick) tick = setInterval(renderTimer, 250); renderTimer(); }
 
+  /* ---------- intro: the 30 s ad before the cover. Browsers only allow sound after a key press, so the first
+     → / Space / clicker press PLAYS it instead of advancing; when it ends the deck moves to the cover on its own.
+     → while it plays skips to the cover; coming back to it rewinds it, ready to play again. ---------- */
+  const intro = $('#intro'), introVideo = $('#introVideo');
+  const introPlaying = () => intro && intro.classList.contains('playing');
+  function playIntro() {
+    if (!introVideo) return;
+    intro.classList.add('playing');
+    introVideo.currentTime = 0;
+    const p = introVideo.play();
+    if (p && p.catch) p.catch(() => intro.classList.remove('playing'));
+  }
+  function resetIntro() {
+    if (!introVideo) return;
+    introVideo.pause();
+    introVideo.currentTime = 0;
+    intro.classList.remove('playing');
+  }
+  if (introVideo) {
+    introVideo.addEventListener('ended', () => { if (Reveal.getCurrentSlide() === intro) Reveal.next(); });
+    intro.addEventListener('click', () => { if (!still && !introPlaying()) playIntro(); });
+  }
+
   /* ---------- start ---------- */
   function onSlide(slide) {
     if (!slide) return;
     if (!slide.hasAttribute('data-appendix')) lastMain = sections().indexOf(slide);
+    resetIntro();
     document.documentElement.style.setProperty('--letterbox', slide.hasAttribute('data-appendix') ? '#F4F8F2' : '#001F10'); // main: the vignetted edge colour, so the seam disappears
     enter(slide);
   }
@@ -418,6 +442,7 @@
     keyboardCondition: e => {
       if (isOpen(qmenu) || isOpen(help)) return [27, 72, 81].includes(e.keyCode);
       const cur = Reveal.getCurrentSlide();
+      if (cur && cur.id === 'intro' && NEXT_KEYS.has(e.keyCode) && !still && !introPlaying()) { playIntro(); return false; }
       return !(cur && cur.id === 'end' && NEXT_KEYS.has(e.keyCode)); // the clicker stops on the end card, never walks into the Q&A pages
     },
     keyboard: { 27: goBack, 72: toggleHelp, 81: toggleQ, 82: resetTimer, 84: toggleTimer, 68: demoJump, 35: () => {} },

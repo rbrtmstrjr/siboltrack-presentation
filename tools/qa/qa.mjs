@@ -42,7 +42,7 @@ await page.waitForFunction(() => window.__deckReady === true, null, { timeout: 3
 const verify = await page.evaluate(() => window.DECK.verify());
 if (verify.length) errors.push(...verify.map(v => 'DECK.verify: ' + v));
 
-const slides = await page.evaluate(() => [...document.querySelectorAll('.reveal .slides > section')].map((s, i) => ({ i, id: s.id, appx: s.hasAttribute('data-appendix'), numbered: s.dataset.chrome !== '0' })));
+const slides = (await page.evaluate(() => [...document.querySelectorAll('.reveal .slides > section')].map((s, i) => ({ i, id: s.id, appx: s.hasAttribute('data-appendix'), numbered: s.dataset.chrome !== '0' })))).filter((s) => s.id !== 'intro'); // the intro ad has no Figma page
 const main = slides.filter(s => !s.appx), appx = slides.filter(s => s.appx);
 const numbered = main.filter(s => s.numbered);   // the end card (data-chrome="0") is a main slide without a page number
 // The deck's file names (exports/png) follow the running order. The Figma exports were numbered before slide 05a was added:

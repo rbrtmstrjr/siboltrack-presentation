@@ -1,7 +1,7 @@
 # SibolTrack pitch deck
 
 This is the live pitch for the DICT AI Innovation Challenge 2026 (MIMAROPA, AIC-R4B-014 ReGrow Marinduque) by Team Agent 007.
-- **Contents:** 14 main slides and an unnumbered end card (SibolTrack × DENR, the challenge), a 3-minute live demo after slide 11, and 14 Q&A slides behind the Q menu.
+- **Contents:** a 30-second opening ad (unnumbered intro, `assets/video/`), 14 main slides and an unnumbered end card (SibolTrack × DENR, the challenge), a 3-minute live demo after slide 11, and 14 Q&A slides behind the Q menu.
 - **Design:** 1:1 with the approved Figma pages (file "SibolTrack Branding", page `13 Pitch · Pages`).
 - **Pattern:** the same build as the FishPin deck. Reveal.js 5.1.0 and GSAP 3.12.5 are vendored, and the fonts are self-hosted.
 - **Network:** none needed. It works from a USB stick over `file://`.
@@ -17,6 +17,7 @@ Reduced-motion settings also show the final states.
 
 | Key | What it does |
 |---|---|
+| → / Space / PgDn on the intro | Plays the ad with sound (browsers allow sound only after a key press). When it ends, the deck moves to the cover by itself; → while it plays skips to the cover |
 | → / Space / PgDn | Next. Stops on the end card after slide 14, so the clicker never walks into the Q&A slides |
 | ← / PgUp | Previous |
 | `D` | Jump to the demo slide (11) and back to where you were |
@@ -31,6 +32,7 @@ You can click Sibol on any slide: he hops and repeats his line.
 - **Slide 08:** click the scratch test to replay the decision moment.
 
 ## Running order (10 min slot)
+0. Intro ad: 0:30. It sits before the cover and isn't counted in the page numbers.
 1. Slides 1–11: about 4:25 (slide 05, Planted, not drawn, adds about 0:30).
 2. Live demo: about 3:00. Press `D` to return.
 3. Slides 12–14: about 0:55.
