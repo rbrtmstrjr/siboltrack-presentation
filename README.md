@@ -48,6 +48,7 @@ Speaker notes are written to fit each slide's time (140 words a minute); QA chec
 | `deck.js` | Engine: backgrounds, island, page furniture, Sibol, signature motions (`ANIM`), Q menu, timer, keys |
 | `deck-data.js` | Every number with its source, plus `DECK.verify()`. Never type a figure into the HTML |
 | `assets/` | Vendor libraries, fonts (OFL), Lucide icons (ISC), Sibol SVGs (Butil, the bean: `brand/mascot-sibol/butil/`), logo, the DENR logo (public domain, `brand/partners/`), contour tile, real app screens exported from Figma |
+| `scripts/build_mascots.mjs` | Bundles `assets/mascot/sibol_*.svg` into `assets/mascot/mascots.js`, so `deck.js` can inline every Sibol and animate his parts (breathing, blinking, sprout and leaves, arms, and each emotion's props). Run it after changing a mascot SVG |
 | `scripts/import_assets.py` | Rebuilds `assets/` from its sources, read-only on them |
 | `scripts/check_claims.py` | Claims guard. It fails on: an em dash, "tamper-proof", an absolute offline claim, AI said to decide, or an accuracy figure |
 | `tools/qa/qa.mjs` | Browser QA. Edge, `file://`, network blocked |
