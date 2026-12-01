@@ -69,6 +69,11 @@ def main():
     out.append(paper)
     for png in sorted((figma / 'screens').glob('*.png')):
         out.append(copy(png, ASSETS / 'img/screens' / png.name))
+    # slide 05 planted: the app's recorder screen and the two card graphics (design/pitch/assets-05a/, from Figma node 126:5575)
+    a05 = PROJECT / 'design/pitch/assets-05a'
+    out += [copy(a05 / 'h3-recorder@2x.png', ASSETS / 'img/screens/m-h3.png'),
+            copy(a05 / 'card-before.svg', ASSETS / 'img/05a-card-before.svg'),
+            copy(a05 / 'card-now.svg', ASSETS / 'img/05a-card-now.svg')]
     isl = json.loads((PROJECT / 'design/mobile/assets/island.json').read_text(encoding='utf-8'))
     island = ASSETS / 'brand/island.svg'
     island.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {isl["W"]} {isl["H"]}"><path d="{isl["path"]}"/></svg>', encoding='utf-8')

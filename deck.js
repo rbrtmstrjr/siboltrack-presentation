@@ -37,6 +37,7 @@
     pct: v => nf(v) + '%',
     pct1: v => nf(v, 1) + '%',
     pm1: v => '±' + nf(v, 1),
+    ha2: v => nf(v, 2) + ' ha',
     pesoB: v => '₱' + nf(v, 2) + 'B',
     approx: v => '~' + nf(v),
   };
@@ -108,7 +109,7 @@
     });
   }
 
-  /* ---------- page furniture on main slides: progress line + "NN / 13". data-chrome="0" (the end card) has none and
+  /* ---------- page furniture on main slides: progress line + "NN / 14". data-chrome="0" (the end card) has none and
      is not counted ---------- */
   function buildChrome() {
     const main = mainSlides().filter(s => s.dataset.chrome !== '0'), total = main.length;
@@ -241,7 +242,13 @@
     tl.fromTo($$('.part', s), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', stagger: 0.18, clearProps: 'transform,opacity' }, 1.2);
   };
 
-  /* 05 field: airplane mode flips on, the phones slide up, the callouts pop in reading order. */
+  /* 05 planted: the two cards rise (generic data-rise), the phone slides up, the callouts pop in reading order. */
+  ANIM.planted = (s, tl) => {
+    tl.fromTo($$('.dev', s), { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.45);
+    tl.fromTo($$('.callout', s), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.2)', stagger: 0.35, clearProps: 'transform,opacity' }, 1.1);
+  };
+
+  /* 06 field: airplane mode flips on, the phones slide up, the callouts pop in reading order. */
   ANIM.field = (s, tl) => {
     tl.fromTo($('.switch', s), { backgroundColor: '#6E8F79' }, { backgroundColor: '#45BF6E', duration: 0.25, clearProps: 'backgroundColor' }, 0.5);
     tl.fromTo($('.switch .knob', s), { x: -22 }, { x: 0, duration: 0.25, ease: 'power3.out', clearProps: 'transform' }, 0.5);
