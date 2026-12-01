@@ -45,7 +45,19 @@ if (verify.length) errors.push(...verify.map(v => 'DECK.verify: ' + v));
 const slides = await page.evaluate(() => [...document.querySelectorAll('.reveal .slides > section')].map((s, i) => ({ i, id: s.id, appx: s.hasAttribute('data-appendix'), numbered: s.dataset.chrome !== '0' })));
 const main = slides.filter(s => !s.appx), appx = slides.filter(s => s.appx);
 const numbered = main.filter(s => s.numbered);   // the end card (data-chrome="0") is a main slide without a page number
-const figmaName = s => (s.appx ? `Q${String(appx.indexOf(s) + 1).padStart(2, '0')}-${s.id}.png` : `${String(main.indexOf(s) + 1).padStart(2, '0')}-${s.id}.png`);
+// The deck's file names (exports/png) follow the running order. The Figma exports were numbered before slide 05a was added:
+// 05a-planted.png is its own file and every page after it keeps its old number (field is 06 in the deck, 05-field.png in Figma).
+const FIGMA_EXTRA = new Set(['planted']);   // slides that have a Figma export with an "a" number, not part of the old 13
+const figmaName = s => {
+  if (s.appx) return `Q${String(appx.indexOf(s) + 1).padStart(2, '0')}-${s.id}.png`;
+  if (s.id === 'planted') return '05a-planted.png';
+  const before = main.slice(0, main.indexOf(s)).filter(m => FIGMA_EXTRA.has(m.id)).length;   // Figma page numbers skip the added slides
+  return `${String(main.indexOf(s) + 1 - before).padStart(2, '0')}-${s.id}.png`;
+};
+const exportName = s => (s.appx ? figmaName(s) : `${String(main.indexOf(s) + 1).padStart(2, '0')}-${s.id}.png`);
+// The other Figma pages still read "NN / 13" while the deck reads "NN / 14", so the page number is masked in the pixel diff
+// (a solid patch drawn over both images) rather than loosening the threshold.
+const MASK = [[1700, 984, 220, 52]];
 const report = [];
 
 for (const s of slides) {
@@ -82,14 +94,15 @@ for (const s of slides) {
     const a = 'data:image/png;base64,' + readFileSync(fig).toString('base64'), b = 'data:image/png;base64,' + readFileSync(shot).toString('base64');
     await cmp.setContent(`<body style="margin:0;background:#222;font:600 16px system-ui;color:#fff"><div style="display:flex;gap:0"><figure style="margin:0"><img src="${a}" width="960"><figcaption style="padding:6px">Figma · ${figmaName(s)}</figcaption></figure><figure style="margin:0"><img src="${b}" width="960"><figcaption style="padding:6px">Deck · ${s.id}</figcaption></figure></div></body>`);
     await cmp.waitForTimeout(150);
-    score = await cmp.evaluate(async ([a, b]) => {
+    score = await cmp.evaluate(async ([a, b, M]) => {
       const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
       const [A, B] = await Promise.all([load(a), load(b)]);
       const W = 480, H = 270, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true });
-      x.drawImage(A, 0, 0, W, H); const da = x.getImageData(0, 0, W, H).data; x.drawImage(B, 0, 0, W, H); const db = x.getImageData(0, 0, W, H).data;
+      const mask = () => { x.fillStyle = '#f0f'; for (const [mx, my, mw, mh] of M) x.fillRect(mx * W / 1920, my * H / 1080, mw * W / 1920, mh * H / 1080); };
+      x.drawImage(A, 0, 0, W, H); mask(); const da = x.getImageData(0, 0, W, H).data; x.drawImage(B, 0, 0, W, H); mask(); const db = x.getImageData(0, 0, W, H).data;
       let off = 0; for (let i = 0; i < da.length; i += 4) if (Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]) > 90) off++;
       return Math.round((off / (W * H)) * 1000) / 10;
-    }, [a, b]);
+    }, [a, b, MASK]);
     await cmp.screenshot({ path: join(OUT, 'compare', `${s.id}.png`) });
     await cmp.close();
   } else probs.push('no Figma export to compare: ' + figmaName(s));
@@ -102,7 +115,7 @@ if (!only) {
     const p = [], idx = id => [...document.querySelectorAll('.reveal .slides > section')].findIndex(s => s.id === id);
     const key = (k, code) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, keyCode: code, which: code, bubbles: true }));
     Reveal.slide(idx('cta')); key('ArrowRight', 39); await new Promise(r => setTimeout(r, 100));
-    if (Reveal.getCurrentSlide().id !== 'end') p.push('the clicker did not move from slide 13 to the end card');
+    if (Reveal.getCurrentSlide().id !== 'end') p.push('the clicker did not move from the last numbered slide to the end card');
     key('ArrowRight', 39); await new Promise(r => setTimeout(r, 100));
     if (Reveal.getCurrentSlide().id !== 'end') p.push('clicker walked past the end card');
     Reveal.slide(idx('why')); key('q', 81); await new Promise(r => setTimeout(r, 50));
@@ -180,7 +193,7 @@ if (has('viewports')) for (const [w, h] of [[1280, 800], [1024, 768]]) {
 
 if (has('export')) {
   mkdirSync(join(EXPORTS, 'png'), { recursive: true });
-  for (const s of slides) await new Promise(r => r(writeFileSync(join(EXPORTS, 'png', figmaName(s)), readFileSync(join(OUT, `${s.id}.png`)))));
+  for (const s of slides) await new Promise(r => r(writeFileSync(join(EXPORTS, 'png', exportName(s)), readFileSync(join(OUT, `${s.id}.png`)))));
   const pdf = await ctx.newPage();
   await pdf.goto(DECK + '?print-pdf');
   await pdf.waitForFunction(() => window.__deckReady === true, null, { timeout: 60000 });
