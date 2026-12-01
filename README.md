@@ -81,6 +81,6 @@ The real app screens and the contour tile are exported from Figma through the fi
 
 ## Still open (marked on the slides, never estimated)
 - **AI accuracy (Q&A 02):** "Eval pending" until the Plan 08 eval runs on labelled field photos.
-- **Tier times (slide 09):** "Estimate · stopwatch pilot pending" until the Plan 09 stopwatch pilot.
+- **Tier times and field speed (slide 10):** "Model · stopwatch pilot pending". Per tree ~25-40 s (capture + walking 4 m + finding the seedling) and ~300-550 trees per officer per field day are a model in `deck-data.js` (`tiers`), until the Plan 09 stopwatch pilot.
 - **Photos:** AI concept images, labelled "AI concept image", until the testers' real field photos arrive.
 - **Cost (Q&A 05):** model estimates. The AI figure is Haiku 5.5, the pilot plan; the demo uses a larger model.

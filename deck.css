@@ -311,6 +311,7 @@ html:not(.still) .sb-bob { animation: sb-bob 3.4s ease-in-out infinite; }
 .rec-off .cambium { position: absolute; left: 26px; top: 29px; width: 40px; height: 78px; border-radius: 12px; background: #45BF6E; }
 .rec-official { border: 3px solid #45BF6E; }
 /* 08 dashboard */
+#dashboard .dash-crop { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 80%, transparent 100%); }
 #dashboard .step { width: 296px; height: 262px; padding: 24px; gap: 12px; border-radius: 24px; }
 #dashboard .step-top { justify-content: space-between; }
 #dashboard .step-top .t-note { font-size: 20px; line-height: 26px; }

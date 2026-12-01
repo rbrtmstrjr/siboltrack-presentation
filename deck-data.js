@@ -15,8 +15,9 @@ window.DECK = (function () {
 
     office: { survival: 80.3, pm: 1.2, n: 3132, src: 'Demo data, dashboard screen D2 (Wilson 90% interval over the validated ledger)' },
 
-    tiers: { tapSecs: 12, snapSecs: 18, snapPct: 20, fullLow: 60, fullHigh: 90, auditPct: 3, avgSecs: 17, perDay: 720,
-      src: 'Feature plan v1 (27 Nov 2026) section 3.4: a model, to be checked with the Plan 09 stopwatch pilot' },
+    tiers: { tapSecs: 12, snapSecs: 18, snapPct: 20, fullLow: 60, fullHigh: 90, auditPct: 3, avgSecs: 17,
+      walkLow: 4, walkHigh: 10, findLow: 3, findHigh: 15, betweenLow: 7, betweenHigh: 25, perTreeLow: 25, perTreeHigh: 40, plotHoursLow: 4, plotHoursHigh: 5, workShare: 0.8, perDayLow: 300, perDayHigh: 550,
+      src: 'Model, to be checked with the Plan 09 stopwatch pilot. At the tree: feature plan v1 (27 Nov 2026) section 3.4 tier times, ~17 s on the tier mix. Between trees: walking 4 m (the PENRO 4 x 4 m grid) at 0.4-1 m/s, flat to steep brushy slope = 4-10 s; finding a small seedling, clear ground to tall grass = 3-15 s. Per tree all in: 17 + 4 + 3 to 17 + 10 + 15 = ~25-40 s. A field day: 4-5 h in the plot after travel, 80% of it working (breaks, GPS warm-up, re-checks): 4 h x 0.8 / 40 s = ~290 and 5 h x 0.8 / 25 s = ~580, shown as ~300-550 trees per officer per day' },
 
     planting: { boxHa: 1.09, recordedHa: 1.05, seedlings: 625, lines: 25, boxSide: 25, spacing: 4, errLow: 2, errHigh: 6, gpsSecs: 10, aiSeen: 23, aiOf: 25,
       src: 'DEMO DATA, not field results: plot DEMO-BOA-D1 in the dashboard seed (625 recorded seedlings in 25 lines, outline 1.05 ha, GPS +/-2-6 m); the 25 x 25 box at 4 m assumes 1.09 ha. "~23 of 25" is an example of the AI line count: a preliminary estimate checked on the walk, it never changes official figures' },
@@ -44,6 +45,10 @@ window.DECK = (function () {
     const t = D.tiers;
     if (!(t.tapSecs < t.snapSecs && t.snapSecs < t.fullLow && t.fullLow < t.fullHigh)) e.push('tiers: times must rise tap < snap < full');
     if (!(t.avgSecs > t.tapSecs && t.avgSecs < t.snapSecs)) e.push('tiers: the average must sit between tap and snap');
+    if (t.walkLow + t.findLow !== t.betweenLow || t.walkHigh + t.findHigh !== t.betweenHigh) e.push('tiers: between-trees time must be walk + find');
+    if (Math.abs(t.avgSecs + t.walkLow + t.findLow - t.perTreeLow) > 2 || Math.abs(t.avgSecs + t.walkHigh + t.findHigh - t.perTreeHigh) > 3) e.push('tiers: per-tree range must be capture + walk + find');
+    const dayLo = t.plotHoursLow * 3600 * t.workShare / t.perTreeHigh, dayHi = t.plotHoursHigh * 3600 * t.workShare / t.perTreeLow;
+    if (Math.abs(dayLo - t.perDayLow) / dayLo > 0.1 || Math.abs(dayHi - t.perDayHigh) / dayHi > 0.1) e.push('tiers: trees per day must follow from plot hours and per-tree time');
     if (D.meta.timerAmber >= D.meta.timerRed || D.meta.timerRed >= D.meta.slotSeconds) e.push('meta: timer zones out of order');
     const g = D.planting;
     if (!(g.recordedHa < g.boxHa)) e.push('planting: the recorded hectares must be below the assumed box');
