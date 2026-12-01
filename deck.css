@@ -259,15 +259,30 @@ html:not(.still) .sb-bob { animation: sb-bob 3.4s ease-in-out infinite; }
 #meet .part { width: 360px; height: 272px; padding: 26px 28px; gap: 12px; border-radius: 24px; }
 #meet .part-line { font-size: 24px; line-height: 32px; color: var(--mist-2); }
 
-/* 05 planted (before / now cards, GPS pill) */
-#planted .gps-pill { box-sizing: border-box; width: 517px; height: 50px; gap: 12px; padding: 10px 20px; border-radius: 99px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .24); }
-#planted .gps-pill span { font-family: var(--nums); font-weight: 500; font-size: 22px; line-height: 28px; color: #fff; white-space: nowrap; }
-#planted .pl-card { box-sizing: border-box; width: 320px; height: 600px; border-radius: 28px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14); }
-#planted .pl-card > * { position: absolute; }
-#planted .pl-art { left: 24px; top: 76px; width: 272px; height: 300px; }
-#planted .pl-k { left: 28px; top: 30px; font-family: var(--nums); font-weight: 600; font-size: 18px; line-height: 28px; letter-spacing: .18em; text-transform: uppercase; }
-#planted .pl-ha { left: 28px; top: 392px; font-weight: 700; font-size: 56px; line-height: 94px; letter-spacing: -.015em; color: #fff; }
-#planted .pl-sub { left: 28px; top: 466px; width: 272px; font-weight: 400; font-size: 20px; line-height: 28px; color: var(--mist-2); }
+/* 05 planted: the recorder replayed (steps, live recording card). CSS holds the FINAL state: all dots, outline drawn, steps on */
+#planted .pl-steps { width: 600px; display: flex; flex-direction: column; gap: 22px; }
+#planted .pl-step { display: flex; align-items: center; gap: 20px; }
+#planted .pl-step .n { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: var(--nums); font-weight: 600; font-size: 26px; color: var(--forest); background: var(--g300); box-shadow: 0 0 0 6px rgba(125, 216, 155, .18); transition: background .3s, color .3s, box-shadow .3s; }
+#planted .pl-step .t { margin: 0; font-weight: 600; font-size: 30px; line-height: 36px; color: #fff; }
+#planted .pl-step .s { margin: 0; font-family: var(--nums); font-weight: 500; font-size: 21px; line-height: 28px; color: var(--mist-2); }
+#planted .pl-step.dim .n { color: #fff; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3); }
+#planted .pl-step.dim .t, #planted .pl-step.dim .s { opacity: .45; }
+#planted .pl-step .t, #planted .pl-step .s { transition: opacity .3s; }
+#planted .pl-live { box-sizing: border-box; width: 560px; height: 740px; border-radius: 28px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14); }
+#planted .pl-live > * { position: absolute; }
+#planted .pl-tag { left: 28px; top: 24px; margin: 0; font-family: var(--nums); font-weight: 600; font-size: 18px; line-height: 28px; letter-spacing: .14em; text-transform: uppercase; color: var(--g300); }
+#planted .pl-tag .rec { display: none; color: var(--amber); }
+#planted .pl-live.recording .pl-tag .rec { display: inline; }
+#planted .pl-live.recording .pl-tag .done { display: none; }
+#planted .pl-map { left: 30px; top: 70px; overflow: visible; }
+#planted .pl-map .ol { fill: rgba(69, 191, 110, .16); stroke: var(--g300); stroke-width: 1.6; stroke-linejoin: round; }
+#planted .pl-map .pt { fill: #fff; fill-opacity: .92; }
+#planted .pl-map .me { fill: #4FB3E8; stroke: #fff; stroke-width: 1.4; }
+#planted .pl-map .halo { fill: rgba(79, 179, 232, .22); stroke: rgba(79, 179, 232, .7); stroke-width: .8; }
+#planted .pl-map .me, #planted .pl-map .halo { opacity: 0; }
+#planted .pl-stats { left: 28px; top: 640px; display: flex; gap: 46px; }
+#planted .pl-stat b { display: block; font-family: var(--nums); font-weight: 600; font-size: 44px; line-height: 50px; color: #fff; white-space: nowrap; }
+#planted .pl-stat small { display: block; font-family: var(--nums); font-weight: 500; font-size: 20px; line-height: 26px; color: var(--mist-2); }
 
 /* 05 field */
 #field .plane-pill { gap: 12px; padding: 10px 20px; border-radius: 99px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }

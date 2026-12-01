@@ -18,8 +18,8 @@ window.DECK = (function () {
     tiers: { tapSecs: 12, snapSecs: 18, snapPct: 20, fullLow: 60, fullHigh: 90, auditPct: 3, avgSecs: 17, perDay: 720,
       src: 'Feature plan v1 (27 Nov 2026) section 3.4: a model, to be checked with the Plan 09 stopwatch pilot' },
 
-    planting: { boxHa: 1.09, recordedHa: 1.05, seedlings: 625, boxSide: 25, spacing: 4, errLow: 2, errHigh: 6, gpsSecs: 10, aiSeen: 23, aiOf: 25,
-      src: 'DEMO DATA, not field results: plot DEMO-BOA-D1 in the dashboard seed (625 recorded seedlings, outline 1.05 ha, GPS +/-2-6 m); the 25 x 25 box at 4 m assumes 1.09 ha. "~23 of 25" is an example of the AI line count: a preliminary estimate checked on the walk, it never changes official figures' },
+    planting: { boxHa: 1.09, recordedHa: 1.05, seedlings: 625, lines: 25, boxSide: 25, spacing: 4, errLow: 2, errHigh: 6, gpsSecs: 10, aiSeen: 23, aiOf: 25,
+      src: 'DEMO DATA, not field results: plot DEMO-BOA-D1 in the dashboard seed (625 recorded seedlings in 25 lines, outline 1.05 ha, GPS +/-2-6 m); the 25 x 25 box at 4 m assumes 1.09 ha. "~23 of 25" is an example of the AI line count: a preliminary estimate checked on the walk, it never changes official figures' },
 
     ngp: { spendB: 47.22, from: 2011, to: 2019, src: '[1] COA 2019: the NGP absorbed about PHP 47.22 billion in 2011-2019' },
 
