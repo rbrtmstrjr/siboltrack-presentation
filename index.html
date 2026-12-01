@@ -14,6 +14,14 @@
 <!-- ===== MAIN (13 numbered + the unnumbered end card): layout and copy are the Figma generators' (design/pitch/slides/NN-*.js); CSS = final state ===== -->
 
 <!-- 01 cover · design/pitch/slides/01-cover.js -->
+<!-- ============ INTRO · the 30 s ad (not numbered). First → / Space / clicker plays it with sound; it then moves to the cover ============ -->
+<section id="intro" class="slide-intro" data-chrome="0" data-vignette="0" data-time="30">
+  <video id="introVideo" src="assets/video/SibolTrack-Ad.mp4" preload="auto" playsinline></video>
+  <img class="intro-poster" src="assets/video/SibolTrack-Ad-poster.jpg" alt="SibolTrack ad">
+  <div id="introHint" class="intro-hint">▶ Press → to play</div>
+  <aside class="notes">Opening ad, 30 seconds, with sound. Press → or the clicker once to play it. It moves to the cover by itself when it ends. Press → again while it plays to skip to the cover.</aside>
+</section>
+
 <section id="cover" class="slide-main" data-bg="1440,600,1500" data-contour="2.4,760,-330,0.26" data-time="10">
   <div data-island='{"w":600,"x":1190,"y":112,"fill":0.06,"stroke":"#7DD89B","sw":2.2,"op":0.85,"dots":true,"skip":["Buenavista"]}'></div>
   <!-- MQ-BUE-009 on Malindig's west slope: island point (302, 572) -> (1492, 684) -->

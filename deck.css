@@ -37,6 +37,14 @@ html, body, .reveal-viewport { margin: 0; background: var(--letterbox, #001F10) 
 .reveal .slides { text-align: left; }
 .reveal .slides > section { width: 1920px; height: 1080px; padding: 0; top: 0 !important; box-sizing: border-box; overflow: hidden; background: var(--forest); }
 .reveal .slides > section.slide-q { background: var(--paper); color: var(--ink); }
+/* intro: the 30 s ad, full bleed. Static/print modes show the poster frame instead of the video */
+.reveal .slides > section.slide-intro { background: #000; }
+.slide-intro video, .slide-intro .intro-poster { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.slide-intro .intro-poster { display: none; }
+.still .slide-intro video { display: none; }
+.still .slide-intro .intro-poster { display: block; }
+.intro-hint { position: absolute; right: 56px; bottom: 44px; padding: 12px 22px; border-radius: 999px; background: rgba(4, 20, 12, .55); border: 1px solid rgba(125, 216, 155, .35); color: var(--mist2, #A3C2AC); font: 600 22px/1 'IBM Plex Mono', monospace; letter-spacing: .06em; transition: opacity .4s; }
+.slide-intro.playing .intro-hint, .still .intro-hint { opacity: 0; }
 :where(.reveal) img { margin: 0; max-width: none; max-height: none; }
 :where(.reveal) :where(h1, h2, h3, h4, p, ul, li, figure) { margin: 0; padding: 0; }
 .reveal ul { list-style: none; }
