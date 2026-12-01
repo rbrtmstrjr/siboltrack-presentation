@@ -172,6 +172,118 @@
     });
   }
 
+  /* ---------- Living Sibol: every mascot <img> (any emotion) becomes inline SVG with its parts tagged, and deck.css
+     ("Living Sibol") loops them: breathing, sprout sway, leaf flutter, blinking, arm moves, and each emotion's own props
+     (sun rays, stars, GPS signal, sync arrows, Geo-Seal glow, zzz, sweat, compass, grass...). Static/print stay still. ---------- */
+  const MASCOT_SRC = /assets\/mascot\/(sibol_[a-z_]+)\.svg/;
+  let sibUid = 0;
+  const att = (el, a) => el.getAttribute(a);
+  const num = (el, a) => parseFloat(el.getAttribute(a));
+  const tr = el => { const m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/.exec(att(el, 'transform') || ''); return m ? [+m[1], +m[2]] : null; };
+  const firstPt = el => { const m = /M\s*([-\d.]+)[ ,]+([-\d.]+)/.exec(att(el, 'd') || ''); return m ? [+m[1], +m[2]] : null; };
+  const lastPt = el => { const n = (att(el, 'd') || '').match(/-?\d+(\.\d+)?/g); return n && n.length > 1 ? [+n[n.length - 2], +n[n.length - 1]] : null; };
+  const anchorOf = el => tr(el) || (el.hasAttribute('cx') ? [num(el, 'cx'), num(el, 'cy')] : el.hasAttribute('x') ? [num(el, 'x') + (num(el, 'width') || 0) / 2, num(el, 'y') + (num(el, 'height') || 0) / 2] : firstPt(el)) || [138, 160];
+  const tagged = el => /\bsb-/.test(att(el, 'class') || '');
+  function sbWrap(els, cls, origin, delay) {
+    const g = document.createElementNS(SVGNS, 'g');
+    g.setAttribute('class', cls);
+    els[0].parentNode.insertBefore(g, els[0]);
+    els.forEach(e => g.appendChild(e));
+    if (origin) { g.style.transformBox = 'view-box'; g.style.transformOrigin = `${origin[0]}px ${origin[1]}px`; }
+    else { g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center'; }
+    g.style.animationDelay = (delay !== undefined ? delay : -(((sibUid * 7 + els.length * 13 + (origin ? origin[0] : 0)) % 40) / 10)) + 's';
+    return g;
+  }
+  function tagSibol(svg) {
+    const all = sel => Array.from(svg.querySelectorAll(sel));
+    // fixed parts: the soil patch and the QR stake never move with Sibol
+    const fixed = el => (el.tagName === 'ellipse' && att(el, 'cx') === '138' && att(el, 'cy') === '244') || (el.tagName === 'path' && /^M62,246/.test(att(el, 'd') || '')) ||
+      (el.tagName === 'circle' && att(el, 'r') === '1.7') || (el.tagName === 'rect' && ((att(el, 'x') === '219' && att(el, 'y') === '156') || (att(el, 'x') === '200' && att(el, 'y') === '114'))) ||
+      (el.tagName === 'path' && /^M2[0-4]\d\.\d+,1[1-5]\d\.\d+h/.test(att(el, 'd') || ''));
+    // arms: thick outline + green fill + hand dot; a raised arm waves
+    all('path[stroke-width="13"]').forEach(p => {
+      const p6 = p.nextElementSibling, hand = p6 && p6.nextElementSibling;
+      if (!p6 || att(p6, 'stroke-width') !== '6' || !hand || hand.tagName !== 'circle') return;
+      const a = firstPt(p), b = lastPt(p);
+      const raised = b && a && b[1] < a[1] - 30;
+      sbWrap([p, p6, hand], `${raised ? 'sb-wave' : 'sb-arm'} ${a[0] < 140 ? 'sb-l' : 'sb-r'}`, a);
+    });
+    // sprout: the group holding the stem sways from its base, each leaf flutters from the stem tip
+    [...new Set(all('path').filter(p => /^M140,98/.test(att(p, 'd') || '')).map(p => p.parentNode))].forEach(g => {
+      Array.from(g.children).filter(c => c.tagName === 'g' && tr(c)).forEach(leaf => sbWrap([leaf], 'sb-leaf', tr(leaf)));
+      if (g !== svg) sbWrap([g], 'sb-sprout', [140, 98]);
+    });
+    // eyes: dark iris (+ highlight dots) blink; closed happy eyes stay as drawn
+    all('ellipse[fill="#13251A"], path[fill="#13251A"]').filter(e => e.tagName === 'ellipse' ? num(e, 'ry') > 12 : /A14,17\.5/.test(att(e, 'd') || '')).forEach(eye => {
+      const parts = [eye];
+      let n = eye.nextElementSibling;
+      while (n && n.tagName === 'circle' && /^#fff/i.test(att(n, 'fill') || '') && num(n, 'r') <= 6.5) { parts.push(n); n = n.nextElementSibling; }
+      const c = eye.tagName === 'ellipse' ? [num(eye, 'cx'), num(eye, 'cy')] : [firstPt(eye)[0] + 14, 152];
+      sbWrap(parts, 'sb-eye', c, -((sibUid * 11) % 46) / 10);
+    });
+    // emotion props
+    all('path').filter(p => /^M0,-10 C1\.5,-2/.test(att(p, 'd') || '')).forEach((s, i) => sbWrap([s], 'sb-star', tr(s), -i * 0.6));
+    const sun = all('circle').find(c => num(c, 'r') >= 12 && num(c, 'r') <= 15 && num(c, 'cx') < 90 && num(c, 'cy') < 90);
+    if (sun) {
+      const sc = [num(sun, 'cx'), num(sun, 'cy')];
+      const rays = Array.from(svg.children).filter(p => p.tagName === 'path' && /^M[\d.]+,[\d.]+ L[\d.]+,[\d.]+$/.test(att(p, 'd') || '') && Math.hypot(firstPt(p)[0] - sc[0], firstPt(p)[1] - sc[1]) < 34);
+      if (rays.length) sbWrap(rays, 'sb-rays', sc, 0);
+      sbWrap([sun], 'sb-sun', sc);
+    }
+    all('path').filter(p => /h\d+ l-\d+,\d+ h\d+/.test(att(p, 'd') || '')).forEach((z, i) => sbWrap([z], 'sb-zzz', null, i * 1.5));
+    all('g').filter(g => Array.from(g.children).some(c => /^M0,-11 C5,-3/.test(att(c, 'd') || ''))).forEach((g, i) => sbWrap([g], 'sb-drip', tr(g), -i * 0.9));
+    all('path').filter(p => /A(18|30|42),(18|30|42)/.test(att(p, 'd') || '')).forEach((p, i) => sbWrap([p], 'sb-signal', null, i * 0.25));
+    const target = all('circle').filter(c => att(c, 'cx') === '214' && att(c, 'cy') === '88');
+    if (target.length) sbWrap(target, 'sb-ping', [214, 88]);
+    all('g').filter(g => /translate\(60,58\)/.test(att(g, 'transform') || '') && g.querySelector('path')).forEach(g => sbWrap([g], 'sb-spin', [60, 58], 0));
+    all('g').filter(g => /translate\(212,150\)/.test(att(g, 'transform') || '')).forEach(g => sbWrap([g], 'sb-swing', [212, 150]));
+    all('g').filter(g => g.querySelector('rect') && Array.from(g.children).some(c => /^M0,-12 C5,-12/.test(att(c, 'd') || ''))).forEach(g => sbWrap([g], 'sb-wiggle', tr(g)));
+    all('g').filter(g => /translate\(140,214\)/.test(att(g, 'transform') || '')).forEach(g => sbWrap([g], 'sb-glow', [140, 214]));
+    const medal = all('circle').filter(c => att(c, 'cx') === '140' && att(c, 'cy') === '210');
+    if (medal.length) { const parts = [medal[0]]; const nx = medal[0].nextElementSibling; if (nx && /^M140,203/.test(att(nx, 'd') || '')) parts.push(nx); sbWrap(parts, 'sb-swing', [140, 199]); }
+    all('path').filter(p => /^M\d+,250 L/.test(att(p, 'd') || '')).forEach((p, i) => sbWrap([p], 'sb-grass', [firstPt(p)[0], 250], -i * 0.7));
+    all('g').filter(g => /translate\(198,110\)/.test(att(g, 'transform') || '')).forEach(g => sbWrap([g], 'sb-fall', null, 0));
+    all('g').filter(g => /translate\(224,76\)/.test(att(g, 'transform') || '')).forEach(g => sbWrap([g], 'sb-alert', [224, 76]));
+    // anything else outside the body (motion lines, pins, papers, clouds...) bobs gently
+    Array.from(svg.children).forEach(el => {
+      if (el.tagName === 'defs' || tagged(el) || fixed(el)) return;
+      const [x, y] = anchorOf(el);
+      if (x > 74 && x < 202 && y > 52 && y < 252) return; // body, face, sprout
+      sbWrap([el], 'sb-bob', null);
+    });
+    // breathing: everything except the soil and the stake, in drawing order, above them
+    const kids = Array.from(svg.children);
+    const life = kids.filter(el => el.tagName !== 'defs' && !fixed(el));
+    const lastFixed = kids.filter(fixed).pop();
+    if (life.length) {
+      const g = document.createElementNS(SVGNS, 'g');
+      g.setAttribute('class', 'sb-life');
+      g.style.transformBox = 'view-box';
+      g.style.transformOrigin = '138px 242px';
+      g.style.animationDelay = -((sibUid * 0.37) % 3.2).toFixed(2) + 's';
+      if (lastFixed) lastFixed.after(g); else svg.prepend(g);
+      life.forEach(el => g.appendChild(el));
+    }
+  }
+  function livenSibols() {
+    if (!window.SIBOL_SVG) return;
+    $$('img').forEach(img => {
+      const m = MASCOT_SRC.exec(img.getAttribute('src') || ''), text = m && window.SIBOL_SVG[m[1]];
+      if (!text) return;
+      sibUid++;
+      const uniq = text.replace(/id="([^"]+)"/g, `id="$1-sb${sibUid}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-sb${sibUid})`);
+      const svg = document.importNode(new DOMParser().parseFromString(uniq, 'image/svg+xml').documentElement, true);
+      ['width', 'height'].forEach(a => svg.removeAttribute(a));
+      for (const a of Array.from(img.attributes)) if (a.name !== 'src' && a.name !== 'alt') svg.setAttribute(a.name, a.value);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', img.getAttribute('alt') || 'Sibol');
+      svg.classList.add('sibol-art', 'sb-' + m[1].slice(6));
+      if (!still) tagSibol(svg);
+      img.replaceWith(svg);
+    });
+  }
+  RENDER.push(livenSibols);
+
   /* Device frames carry their size as an inline transform: scale(). Motion would clear it, so each phone/browser gets a
      positioned wrapper (.dev) that takes its place, its data-rise and every animation; the frame itself is never animated. */
   RENDER.push(() => {

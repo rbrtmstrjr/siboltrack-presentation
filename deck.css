@@ -104,6 +104,52 @@ html, body, .reveal-viewport { margin: 0; background: var(--letterbox, #001F10) 
 html:not(.still) .sibol.idle { animation: sway 4.2s ease-in-out infinite; }
 html:not(.still) .sibol:hover { filter: drop-shadow(0 0 14px rgba(255, 194, 75, .55)); }
 @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+/* ---------- Living Sibol (deck.js livenSibols): every mascot, every emotion, loops. Nothing moves in static/print ---------- */
+svg.sibol-art { overflow: visible; }
+html:not(.still) .sb-life { animation: sb-breathe 3.2s ease-in-out infinite; }
+html:not(.still) .sb-sprout { animation: sb-sway 3.6s ease-in-out infinite; }
+html:not(.still) .sb-leaf { animation: sb-flutter 2.4s ease-in-out infinite; }
+html:not(.still) .sb-eye { animation: sb-blink 4.6s linear infinite; }
+html:not(.still) .sb-arm.sb-l { animation: sb-arm-l 2.8s ease-in-out infinite; }
+html:not(.still) .sb-arm.sb-r { animation: sb-arm-r 2.8s ease-in-out infinite; }
+html:not(.still) .sb-wave.sb-l { animation: sb-wave-l .95s ease-in-out infinite; }
+html:not(.still) .sb-wave.sb-r { animation: sb-wave-r .95s ease-in-out infinite; }
+html:not(.still) .sb-star { animation: sb-twinkle 1.8s ease-in-out infinite; }
+html:not(.still) .sb-rays { animation: sb-spin 14s linear infinite; }
+html:not(.still) .sb-sun { animation: sb-pulse 2.6s ease-in-out infinite; }
+html:not(.still) .sb-zzz { animation: sb-zzz 3s ease-in-out infinite; }
+html:not(.still) .sb-drip { animation: sb-drip 1.8s ease-in infinite; }
+html:not(.still) .sb-signal { animation: sb-signal 1.5s ease-in-out infinite; }
+html:not(.still) .sb-ping { animation: sb-pulse 1.4s ease-in-out infinite; }
+html:not(.still) .sb-spin { animation: sb-spin 2.6s linear infinite; }
+html:not(.still) .sb-swing { animation: sb-swing 2.2s ease-in-out infinite; }
+html:not(.still) .sb-wiggle { animation: sb-wiggle 1.6s ease-in-out infinite; }
+html:not(.still) .sb-glow { animation: sb-glow 2.4s ease-in-out infinite; }
+html:not(.still) .sb-grass { animation: sb-grass 3s ease-in-out infinite; }
+html:not(.still) .sb-fall { animation: sb-fall 4s ease-in-out infinite; }
+html:not(.still) .sb-alert { animation: sb-alert 1.6s ease-in-out infinite; }
+html:not(.still) .sb-bob { animation: sb-bob 3.4s ease-in-out infinite; }
+@keyframes sb-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.985, 1.03); } }
+@keyframes sb-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes sb-flutter { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes sb-blink { 0%, 89%, 100% { transform: scaleY(1); } 92% { transform: scaleY(.08); } 95% { transform: scaleY(1); } }
+@keyframes sb-arm-l { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-7deg); } }
+@keyframes sb-arm-r { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+@keyframes sb-wave-l { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(-18deg); } }
+@keyframes sb-wave-r { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(18deg); } }
+@keyframes sb-twinkle { 0%, 100% { transform: scale(.65) rotate(0deg); opacity: .55; } 50% { transform: scale(1.2) rotate(30deg); opacity: 1; } }
+@keyframes sb-spin { to { transform: rotate(360deg); } }
+@keyframes sb-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes sb-zzz { 0% { transform: translate(0, 8px) scale(.7); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(10px, -16px) scale(1.15); opacity: 0; } }
+@keyframes sb-drip { 0% { transform: translateY(-4px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(20px); opacity: 0; } }
+@keyframes sb-signal { 0%, 100% { opacity: .15; } 45% { opacity: 1; } }
+@keyframes sb-swing { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+@keyframes sb-wiggle { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes sb-glow { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(44, 197, 197, 0)); } 50% { transform: scale(1.1); filter: drop-shadow(0 0 7px rgba(44, 197, 197, .95)); } }
+@keyframes sb-grass { 0%, 100% { transform: skewX(-6deg); } 50% { transform: skewX(6deg); } }
+@keyframes sb-fall { 0% { transform: translate(0, -12px) rotate(0deg); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(-16px, 70px) rotate(90deg); opacity: 0; } }
+@keyframes sb-alert { 0%, 100% { transform: scale(1) rotate(0deg); } 25% { transform: scale(1.14) rotate(-7deg); } 50% { transform: scale(1) rotate(7deg); } }
+@keyframes sb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
 /* ---------- status chips: the apps' three looks, scaled with --k (2 = stage size) ---------- */
 .vchip, .aichip, .offchip, .seal, .ailabel { --k: 2; display: inline-flex; align-items: center; box-sizing: border-box; white-space: nowrap; }
