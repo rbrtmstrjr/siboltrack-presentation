@@ -354,10 +354,47 @@
     tl.fromTo($$('.part', s), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out', stagger: 0.18, clearProps: 'transform,opacity' }, 1.2);
   };
 
-  /* 05 planted: the two cards rise (generic data-rise), the phone slides up, the callouts pop in reading order. */
+  /* 05 planted: the DEMO-BOA-D1 recording, built from assets/brand/plot-boa.js (625 seedlings in planting order + outline). */
+  RENDER.push(() => {
+    const svg = $('#planted .pl-map'), P = window.PLOT_BOA;
+    if (!svg || !P) return;
+    const mk = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+    mk('path', { d: P.outline, class: 'ol' });
+    P.pts.forEach(([x, y]) => mk('circle', { cx: x, cy: y, r: 1.7, class: 'pt' }));
+    const [lx, ly] = P.pts[P.pts.length - 1];
+    mk('circle', { cx: lx, cy: ly, r: 7, class: 'halo' });
+    mk('circle', { cx: lx, cy: ly, r: 3.2, class: 'me' });
+  });
+  /* 05 planted: Recording → the GPS dot walks the planting lines and each seedling appears where it was tapped, the counters
+     run, then the real outline draws itself and the card says Tapos na. The three steps light as each happens. */
   ANIM.planted = (s, tl) => {
     tl.fromTo($$('.dev', s), { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.45);
-    tl.fromTo($$('.callout', s), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.2)', stagger: 0.35, clearProps: 'transform,opacity' }, 1.1);
+    tl.fromTo($$('.callout', s), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.2)', clearProps: 'transform,opacity' }, 1.0);
+    const live = $('.pl-live', s), map = $('.pl-map', s), P = window.PLOT_BOA, steps = $$('.pl-step', s);
+    if (!live || !map || !P) return;
+    const pts = $$('.pt', map), ol = $('.ol', map), me = $('.me', map), halo = $('.halo', map);
+    const REC = 0.7, DUR = 2.4, L = ol.getTotalLength();
+    let shown = 0;
+    tl.set(pts, { opacity: 0 }, 0);
+    tl.set(ol, { strokeDasharray: L, strokeDashoffset: L, fillOpacity: 0 }, 0);
+    tl.call(() => { shown = 0; live.classList.add('recording'); steps.forEach((st, i) => st.classList.toggle('dim', i > 0)); }, null, 0);
+    tl.set([me, halo], { opacity: 1 }, REC);
+    const walk = { i: 0 };
+    tl.fromTo(walk, { i: 0 }, { i: pts.length - 1, duration: DUR, ease: 'none', onUpdate: () => {
+      const k = Math.floor(walk.i);
+      for (; shown <= k; shown++) pts[shown].style.opacity = 1;
+      const [x, y] = P.pts[k];
+      me.setAttribute('cx', x); me.setAttribute('cy', y); halo.setAttribute('cx', x); halo.setAttribute('cy', y);
+    } }, REC);
+    tl.fromTo(halo, { attr: { r: 4 } }, { attr: { r: 9 }, duration: 0.2, repeat: 11, yoyo: true, ease: 'sine.inOut' }, REC);
+    tl.to([me, halo], { opacity: 0, duration: 0.3 }, REC + DUR + 0.05);
+    tl.call(() => steps[1] && steps[1].classList.remove('dim'), null, REC + DUR);
+    tl.to(ol, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, REC + DUR);
+    tl.to(ol, { fillOpacity: 1, duration: 0.5, ease: 'power1.out' }, REC + DUR + 0.6);
+    tl.call(() => { live.classList.remove('recording'); if (steps[2]) steps[2].classList.remove('dim'); }, null, REC + DUR + 0.9);
+    tl.set(pts, { clearProps: 'opacity' }, REC + DUR + 1.2);
+    tl.set(ol, { clearProps: 'strokeDasharray,strokeDashoffset,fillOpacity' }, REC + DUR + 1.2);
+    tl.set([me, halo], { clearProps: 'opacity' }, REC + DUR + 1.2);
   };
 
   /* 06 field: airplane mode flips on, the phones slide up, the callouts pop in reading order. */

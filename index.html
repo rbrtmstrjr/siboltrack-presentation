@@ -141,31 +141,29 @@
 <!-- 05 planted · design/pitch/slides (Figma "05a · planted", node 126:5575) -->
 <section id="planted" class="slide-main" data-bg="1340,540,1500" data-contour="2.2,760,-320,0.22" data-time="30">
   <p class="a t-kicker nw" style="left:140px;top:150px" data-rise>At planting</p>
-  <h2 class="a t-headline c-white" style="left:140px;top:196px;width:640px" data-rise>Planted, not drawn.</h2>
-  <p class="a t-body c-mist2" style="left:140px;top:420px;width:600px" data-rise>Stand at each seedling and tap Itanim dito. The outline and the hectares come from the real points, never a box drawn on a map.</p>
-  <div class="a flex-h gps-pill" style="left:140px;top:620px" data-rise>
-    <i data-icon="crosshair" data-sw="2.4" style="width:24px;height:24px;color:#fff"></i><span>Every seedling · its own GPS spot</span>
+  <h2 class="a t-headline c-white" style="left:140px;top:196px;width:680px" data-rise>Pinned where it's planted.</h2>
+  <p class="a t-body c-mist2" style="left:140px;top:404px;width:560px" data-rise>Stand at each seedling and tap Itanim dito. SibolTrack does the rest.</p>
+  <div class="a pl-steps" style="left:140px;top:530px" data-rise>
+    <div class="pl-step"><span class="n">1</span><div><p class="t">Tap Itanim dito</p><p class="s"><span data-k="planting.gpsSecs" data-f="int">10</span> s GPS average · ±<span data-k="planting.errLow" data-f="int">2</span>–<span data-k="planting.errHigh" data-f="int">6</span> m</p></div></div>
+    <div class="pl-step"><span class="n">2</span><div><p class="t">The plot draws itself</p><p class="s">Real outline and hectares, line by line</p></div></div>
+    <div class="pl-step"><span class="n">3</span><div><p class="t">Count a line with AI</p><p class="s">~<span data-k="planting.aiSeen" data-f="int">23</span> of <span data-k="planting.aiOf" data-f="int">25</span> seen · preliminary</p></div></div>
   </div>
-  <div class="a pl-card" style="left:790px;top:210px" data-rise>
-    <img class="pl-art" src="assets/img/05a-card-before.svg" alt="A drawn 25 by 25 grid box of assumed seedling positions" width="272" height="300">
-    <p class="pl-k nw" data-small style="color:#FFC24B">Before · drawn box</p>
-    <p class="pl-ha nw"><span data-k="planting.boxHa" data-f="ha2">1.09 ha</span></p>
-    <p class="pl-sub">A rectangle on the map, <span data-k="planting.boxSide" data-f="int">25</span> × <span data-k="planting.boxSide" data-f="int">25</span> at <span data-k="planting.spacing" data-f="int">4</span> m. Assumed, not measured.</p>
-  </div>
-  <div class="a pl-card" style="left:1130px;top:210px" data-rise>
-    <img class="pl-art" src="assets/img/05a-card-now.svg" alt="The real outline of 625 recorded seedlings, each at its own GPS spot (demo data)" width="272" height="300">
-    <p class="pl-k nw" data-small style="color:#7DD48F">Now · recorded</p>
-    <p class="pl-ha nw"><span data-k="planting.recordedHa" data-f="ha2">1.05 ha</span></p>
-    <p class="pl-sub"><span data-k="planting.seedlings" data-f="int">625</span> seedlings, each at its own GPS spot (±<span data-k="planting.errLow" data-f="int">2</span>–<span data-k="planting.errHigh" data-f="int">6</span> m). DEMO-BOA-D1.</p>
+  <div class="a pl-live" style="left:770px;top:150px" data-rise>
+    <p class="pl-tag nw" data-small><span class="done"><span style="font-family:var(--words)">✓</span> Tapos na · DEMO-BOA-D1</span><span class="rec">● Recording · DEMO-BOA-D1</span></p>
+    <svg class="pl-map" viewBox="0 0 272 300" width="500" height="551" role="img" aria-label="625 seedlings recorded line by line, each at its own GPS spot; the plot outline comes from those points (demo data)"></svg>
+    <div class="pl-stats">
+      <div class="pl-stat"><b data-k="planting.seedlings" data-f="int" data-count data-count-at="0.7" data-count-dur="2.4">625</b><small>seedlings</small></div>
+      <div class="pl-stat"><b data-k="planting.lines" data-f="int" data-count data-count-at="0.7" data-count-dur="2.4">25</b><small>lines</small></div>
+      <div class="pl-stat"><b data-k="planting.recordedHa" data-f="ha2" data-count data-count-at="0.7" data-count-dur="2.4">1.05 ha</b><small>real area</small></div>
+    </div>
   </div>
   <div class="phone" style="left:1470px;top:150px;transform:scale(.89372)"><img src="assets/img/screens/m-h3.png" alt="Field app recorder: Itanim dito records a seedling at its own GPS spot"></div>
   <span class="callout amber" style="left:1520px;top:110px"><i data-icon="crosshair" data-sw="2.4"></i>Itanim dito · ±3 m</span>
-  <span class="callout amber" style="left:790px;top:842px"><i data-icon="crosshair" data-sw="2.4"></i><span>AI line count · ~<span data-k="planting.aiSeen" data-f="int">23</span> of <span data-k="planting.aiOf" data-f="int">25</span> seen · preliminary</span></span>
   <div class="sib">
-    <img class="sibol" src="assets/mascot/sibol_healthy.svg" alt="Sibol at the planting spot" style="left:40px;top:800px;width:220px;height:220px">
-    <div class="bubble" style="left:200px;top:760px">Dito mismo!</div>
+    <img class="sibol" src="assets/mascot/sibol_healthy.svg" alt="Sibol at the planting spot" style="left:40px;top:830px;width:200px;height:200px">
+    <div class="bubble" style="left:190px;top:800px">Dito mismo!</div>
   </div>
-  <aside class="notes">Every seedling is recorded where it is planted: the officer stands at it and taps Itanim dito, a 10 second GPS average with its error in metres. The outline and the hectares come from those real points. Before, a drawn rectangle assumed 1.09 hectares. Now 625 recorded seedlings make 1.05 hectares, in the real shape. This is demo data. The AI line count is a preliminary estimate, checked on the walk. It never changes the official figures.</aside>
+  <aside class="notes">This is how every seedling is registered. The officer stands at the seedling and taps Itanim dito: a ten second GPS average pins it, with its error in metres. Line by line, the plot's real outline and hectares build themselves from those points. Here, 625 seedlings in 25 lines make 1.05 hectares. Demo data. The AI line count estimates the seedlings visible in a line. It is preliminary and never changes official figures.</aside>
 </section>
 
 <!-- 05 field · design/pitch/slides/05-field.js -->
@@ -590,6 +588,7 @@
 <script src="assets/icons.js"></script>
 <script src="assets/brand/island.js"></script>
 <script src="assets/mascot/mascots.js"></script>
+<script src="assets/brand/plot-boa.js"></script>
 <script src="deck-data.js"></script>
 <script src="deck.js"></script>
 </body>
