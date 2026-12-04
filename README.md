@@ -1,6 +1,9 @@
 # SibolTrack pitch deck
 
 This is the live pitch for the DICT AI Innovation Challenge 2026 (MIMAROPA, AIC-R4B-014 ReGrow Marinduque) by Team Agent 007.
+
+> **Status (4 Dec 2026):** presented at the pitch on 2 Dec 2026; this is the deck as shown (last change a423e7a). The deck describes the product as of the pitch. For what the product does now, read `AGENTS.md` in the app repo (`rbrtmstrjr/siboltrack-app`) and in the dashboard repo (`rbrtmstrjr/siboltrack-dashboard`). Features added after 2 Dec (such as the typhoon track chart) are not in the deck.
+
 - **Contents:** a 30-second opening ad (unnumbered intro, `assets/video/`), 14 main slides and an unnumbered end card (SibolTrack × DENR, the challenge), a 3-minute live demo after slide 11, and 14 Q&A slides behind the Q menu.
 - **Design:** 1:1 with the approved Figma pages (file "SibolTrack Branding", page `13 Pitch · Pages`).
 - **Pattern:** the same build as the FishPin deck. Reveal.js 5.1.0 and GSAP 3.12.5 are vendored, and the fonts are self-hosted.
